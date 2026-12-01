@@ -1,0 +1,1256 @@
+{
+  "source": "https://www.marcus-waurick.de/team",
+  "asOf": "2026-12-01",
+  "entries": [
+    {
+      "kind": "preprint",
+      "title": "Exponential stability of port-Hamiltonian systems with unstructured, measurable Hamiltonian densities",
+      "authors": "Heinrich Kuettler and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2610.41326"
+        }
+      ],
+      "arxiv": "2610.41326"
+    },
+    {
+      "kind": "preprint",
+      "title": "Electromagnetic Potentials via the Extended Maxwell System",
+      "authors": "Rainer Picard, Sascha Trostorff, and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2610.38500"
+        }
+      ],
+      "arxiv": "2610.38500"
+    },
+    {
+      "kind": "preprint",
+      "title": "Revisiting Picard's proof of the Picard--Weber--Weck selection theorem",
+      "authors": "Yi-Sheng Lim, Timo Sprekeler and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2608.31054"
+        }
+      ],
+      "arxiv": "2608.31054"
+    },
+    {
+      "kind": "preprint",
+      "title": "Nonlinear Media via Nonlocal Homogenisation",
+      "authors": "Andreas Buchinger, Nathanael Skrepek and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2607.08140"
+        }
+      ],
+      "arxiv": "2607.08140"
+    },
+    {
+      "kind": "preprint",
+      "title": "The Free Lunch Theorem of Homogenisation",
+      "authors": "Andreas Buchinger, Marianna Porfido and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2606.04498"
+        }
+      ],
+      "arxiv": "2606.04498"
+    },
+    {
+      "kind": "preprint",
+      "title": "An Elementary Perspective on the Dirac Equation and its Closest Relatives",
+      "authors": "Rainer Picard, Sascha Trostorff and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2606.04162"
+        }
+      ],
+      "arxiv": "2606.04162"
+    },
+    {
+      "kind": "preprint",
+      "title": "Nonautonomous systems of evolution inclusions",
+      "authors": "Bernhard Aigner, Jacson Simsen and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2605.19525"
+        }
+      ],
+      "arxiv": "2605.19525"
+    },
+    {
+      "kind": "preprint",
+      "title": "Avscon the Schur topology",
+      "authors": "Andreas Buchinger and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2604.01803"
+        }
+      ],
+      "arxiv": "2604.01803"
+    },
+    {
+      "kind": "preprint",
+      "title": "Block operator matrix techniques for stability properties of hyperbolic equations",
+      "authors": "Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2603.12005"
+        }
+      ],
+      "arxiv": "2603.12005"
+    },
+    {
+      "kind": "preprint",
+      "title": "Exponential Stability for Maxwell-type Systems Revisited",
+      "authors": "Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2603.11999"
+        }
+      ],
+      "arxiv": "2603.11999"
+    },
+    {
+      "kind": "preprint",
+      "title": "Characterisation of homogenisation for nonlocal diffusion by local topologies",
+      "authors": "Andreas Buchinger, Krešimir Burazin, Ivana Crnjac, Marko Erceg, Maja Jolić, and Marcus Waurick",
+      "citation": "",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2601.17579"
+        }
+      ],
+      "arxiv": "2601.17579"
+    },
+    {
+      "kind": "journal",
+      "title": "Fibre homogenisation for time-dependent problems",
+      "authors": "Shane Cooper, Imane Essadeq and Marcus Waurick",
+      "citation": "Applicable Analysis 105:16, 3786–3818 (2026)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2407.09148"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00036811.2026.2658085"
+        }
+      ],
+      "arxiv": "2407.09148"
+    },
+    {
+      "kind": "journal",
+      "title": "Evolutionary equations with state-dependent delay",
+      "authors": "Bernhard Aigner and Marcus Waurick",
+      "citation": "Nonlinear Analysis 269 (2026) 114088",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.14883"
+        }
+      ],
+      "arxiv": "2511.14883"
+    },
+    {
+      "kind": "journal",
+      "title": "A universal example for quantitative semi-uniform stability",
+      "authors": "Sahiba Arora, Felix Schwenninger, Ingrid Vukusic, and Marcus Waurick",
+      "citation": "Journal of the London Mathematical Society (2026)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2410.02357"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1112/jlms.70472"
+        }
+      ],
+      "arxiv": "2410.02357"
+    },
+    {
+      "kind": "journal",
+      "title": "Homogenisation for Maxwell and Friends",
+      "authors": "Andreas Buchinger, Sebastian Franz, Nathanael Skrepek, and Marcus Waurick",
+      "citation": "SIAM Multiscale Modeling and Simulation 23(4), 1665–1695 (2025)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2409.07084"
+        }
+      ],
+      "arxiv": "2409.07084"
+    },
+    {
+      "kind": "journal",
+      "title": "A simple way to well-posedness in H1 of a delay differential equation from cell biology",
+      "authors": "Bernhard Aigner and Marcus Waurick",
+      "citation": "Journal of Differential Equations 435, 113241 (2025)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2406.06630"
+        }
+      ],
+      "arxiv": "2406.06630"
+    },
+    {
+      "kind": "journal",
+      "title": "G-convergence for Friedrichs Systems Revisited",
+      "authors": "Krešimir Burazin, Marco Erceg, and Marcus Waurick",
+      "citation": "Mathematical Methods in the Applied Sciences 48(5), 6081–6091 (2025)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2307.01552"
+        }
+      ],
+      "arxiv": "2307.01552"
+    },
+    {
+      "kind": "journal",
+      "title": "Nonlocal H-convergence for topologically nontrivial domains",
+      "authors": "Marcus Waurick",
+      "citation": "Journal of Functional Analysis 288, 110710 (2025)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2204.12315"
+        }
+      ],
+      "arxiv": "2204.12315"
+    },
+    {
+      "kind": "journal",
+      "title": "State-dependent Delay Differential Equations on H1",
+      "authors": "Johanna Frohberg and Marcus Waurick",
+      "citation": "Journal of Differential Equations 410, 737–771 (2024)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2308.04730"
+        }
+      ],
+      "arxiv": "2308.04730"
+    },
+    {
+      "kind": "journal",
+      "title": "Adjoints of sums of m-accretive operators and applications to non-autonomous evolutionary equations",
+      "authors": "Rainer Picard, Sascha Trostorff, and Marcus Waurick",
+      "citation": "DAE Panel 2",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2312.14642"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.52825/dae-p.v2i.994"
+        }
+      ],
+      "arxiv": "2312.14642"
+    },
+    {
+      "kind": "journal",
+      "title": "Semi-uniform stabilization of anisotropic Maxwell's equations via boundary feedback on split boundary",
+      "authors": "Nathanael Skrepek and Marcus Waurick",
+      "citation": "Journal of Differential Equations 394, 345–374 (2024)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2310.12123"
+        }
+      ],
+      "arxiv": "2310.12123"
+    },
+    {
+      "kind": "journal",
+      "title": "Evolutionary Equations are G-compact",
+      "authors": "Krešimir Burazin, Marko Erceg, and Marcus Waurick",
+      "citation": "Journal of Evolution Equations 24(2), 45 (2024)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2311.12213"
+        }
+      ],
+      "arxiv": "2311.12213"
+    },
+    {
+      "kind": "journal",
+      "title": "Characterisation for Exponential Stability of port-Hamiltonian Systems",
+      "authors": "S. Trostorff and M. Waurick",
+      "citation": "Israel Journal of Mathematics 273, 87–126 (2024, as listed)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2201.10367"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/s11856-025-2831-1"
+        }
+      ],
+      "arxiv": "2201.10367"
+    },
+    {
+      "kind": "journal",
+      "title": "Weak Operator Continuity for Evolutionary Equations",
+      "authors": "Andreas Buchinger, Nathanael Skrepek and Marcus Waurick",
+      "citation": "Pure and Applied Functional Analysis 9(4), 963–990 (2024)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2309.09499"
+        }
+      ],
+      "arxiv": "2309.09499"
+    },
+    {
+      "kind": "journal",
+      "title": "Well-Posedness and Exponential Stability of Nonlinear Maxwell Equations for Dispersive Materials with Interface",
+      "authors": "Tomáš Dohnal, Mathias Ionescu-Tira, and Marcus Waurick",
+      "citation": "Journal of Differential Equations 383, 24–77 (2024)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2301.10099"
+        }
+      ],
+      "arxiv": "2301.10099"
+    },
+    {
+      "kind": "journal",
+      "title": "A Structural Observation on port-Hamiltonian Systems",
+      "authors": "R. Picard, S. Trostorff, B. Watson and M. Waurick",
+      "citation": "SIAM J. Control Optim. 61(2), 511–535 (2023)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2106.10937"
+        }
+      ],
+      "arxiv": "2106.10937"
+    },
+    {
+      "kind": "journal",
+      "title": "A Hilbert space approach to fractional differential equations",
+      "authors": "K. Diethelm, K. Kitzing, R. Picard, S. Siegmund, S. Trostorff, M. Waurick",
+      "citation": "Journal of Dynamics and Differential Equations 34(1), 481–504 (2022)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1909.07662"
+        }
+      ],
+      "arxiv": "1909.07662"
+    },
+    {
+      "kind": "journal",
+      "title": "The Index of some mixed order Dirac-type operators and generalised Dirichlet-Neumann fields",
+      "authors": "D. Pauly and M. Waurick",
+      "citation": "Mathematische Zeitschrift 301(2), 1739–1819 (2022)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2005.07996"
+        }
+      ],
+      "arxiv": "2005.07996"
+    },
+    {
+      "kind": "journal",
+      "title": "Nonlocal homogenisation theory for curl-div-systems",
+      "authors": "S. Nicaise and M. Waurick",
+      "citation": "Mathematische Nachrichten 259(5), 950–969 (2022)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1903.10469"
+        }
+      ],
+      "arxiv": "1903.10469"
+    },
+    {
+      "kind": "journal",
+      "title": "Two-scale homogenization of abstract linear time-dependent PDEs",
+      "authors": "S. Neukamm, M. Varga and M. Waurick",
+      "citation": "Asymptotic Analysis 125(3–4), 247–287 (2021)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1905.02945"
+        }
+      ],
+      "arxiv": "1905.02945"
+    },
+    {
+      "kind": "journal",
+      "title": "Maximal Regularity for Non-Autonomous Evolutionary Equations",
+      "authors": "S. Trostorff and M. Waurick",
+      "citation": "Integral Equations and Operator Theory 2, 30 (2021)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2006.16696"
+        }
+      ],
+      "arxiv": "2006.16696"
+    },
+    {
+      "kind": "journal",
+      "title": "On a Class of Degenerate Abstract Parabolic Problems and Applications to Some Eddy Current Models",
+      "authors": "D. Pauly, R. Picard, S. Trostorff and M. Waurick",
+      "citation": "Journal of Functional Analysis 280(7), 108847 (2021)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1810.07974"
+        }
+      ],
+      "arxiv": "1810.07974"
+    },
+    {
+      "kind": "journal",
+      "title": "Dissipative extensions and port-Hamiltonian operators on networks",
+      "authors": "M. Waurick and S.-A. Wegner",
+      "citation": "Journal of Differential Equations 269(9), 6830–6874 (2020)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1905.01117"
+        }
+      ],
+      "arxiv": "1905.01117"
+    },
+    {
+      "kind": "journal",
+      "title": "Fibre Homogenisation",
+      "authors": "S. Cooper and M. Waurick",
+      "citation": "Journal of Functional Analysis 276(11), 3363–3405 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1706.00645"
+        }
+      ],
+      "arxiv": "1706.00645"
+    },
+    {
+      "kind": "journal",
+      "title": "On Differential-Algebraic Equations in Infinite Dimensions",
+      "authors": "S. Trostorff and M. Waurick",
+      "citation": "Journal of Differential Equations 266(1), 526–561 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1711.00675"
+        }
+      ],
+      "arxiv": "1711.00675"
+    },
+    {
+      "kind": "journal",
+      "title": "The Dirichlet-to-Neumann operator for divergence form problems",
+      "authors": "A.F.M. ter Elst, G. Gorden and M. Waurick",
+      "citation": "Annali di Matematica Pura ed Applicata 198(1), 177–203 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1707.05734"
+        }
+      ],
+      "arxiv": "1707.05734"
+    },
+    {
+      "kind": "journal",
+      "title": "Numerical Methods for Changing Type Systems",
+      "authors": "S. Franz, S. Trostorff and M. Waurick",
+      "citation": "IMA Journal of Numerical Analysis 39(2), 1009–1038 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1610.08824"
+        }
+      ],
+      "arxiv": "1610.08824"
+    },
+    {
+      "kind": "journal",
+      "title": "Homogenisation and the Weak Operator Topology",
+      "authors": "M. Waurick",
+      "citation": "Quantum Studies: Mathematics and Foundations 6(3), 375–396 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1901.06670"
+        }
+      ],
+      "arxiv": "1901.06670"
+    },
+    {
+      "kind": "journal",
+      "title": "Nonlocal H-convergence",
+      "authors": "M. Waurick",
+      "citation": "Calculus of Variations and Partial Differential Equations 57(6), 159 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1804.02026"
+        }
+      ],
+      "arxiv": "1804.02026"
+    },
+    {
+      "kind": "journal",
+      "title": "Some remarks on the notions of boundary systems and boundary triple(t)s",
+      "authors": "M. Waurick and S.-A. Wegner",
+      "citation": "Mathematische Nachrichten 291(16), 2489–2497 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1710.10823"
+        }
+      ],
+      "arxiv": "1710.10823"
+    },
+    {
+      "kind": "journal",
+      "title": "Resolvent estimates and numerical implementation for the homogenisation of one-dimensional periodic mixed type problems",
+      "authors": "S. Franz and M. Waurick",
+      "citation": "ZAMM 98(7), 1036–1294 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1711.08640"
+        }
+      ],
+      "arxiv": "1711.08640"
+    },
+    {
+      "kind": "journal",
+      "title": "Resolvent estimates in homogenisation of periodic problems of fractional elasticity",
+      "authors": "K. Cherednichenko, M. Waurick",
+      "citation": "Journal of Differential Equations 264(6), 3811–3835 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1706.02988"
+        }
+      ],
+      "arxiv": "1706.02988"
+    },
+    {
+      "kind": "journal",
+      "title": "A Functional Analytic Perspective to the div-curl Lemma",
+      "authors": "M. Waurick",
+      "citation": "Journal of Operator Theory 80(1), 95–111 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1703.09593"
+        }
+      ],
+      "arxiv": "1703.09593"
+    },
+    {
+      "kind": "journal",
+      "title": "A solution decomposition for a singularly perturbed fourth-order problem",
+      "authors": "S. Franz, K. Höhne, M. Waurick",
+      "citation": "Analysis 37(2), 77–100 (2017)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1511.05378"
+        }
+      ],
+      "arxiv": "1511.05378"
+    },
+    {
+      "kind": "journal",
+      "title": "Some remarks on local activity and local passivity",
+      "authors": "B. Garay, S. Siegmund, S. Trostorff, M. Waurick",
+      "citation": "Internat. J. Bifur. Chaos 27(4), 1750057 (2017)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1610.01294"
+        }
+      ],
+      "arxiv": "1610.01294"
+    },
+    {
+      "kind": "journal",
+      "title": "On Maximal Regularity for a Class of Evolutionary Equations",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Journal of Mathematical Analysis and Applications 449(2), 1368–1381 (2017)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1604.00774"
+        }
+      ],
+      "arxiv": "1604.00774"
+    },
+    {
+      "kind": "journal",
+      "title": "A Solution Theory for a General Class of SPDEs",
+      "authors": "A. Süß, M. Waurick",
+      "citation": "Stochastics and Partial Differential Equations: Analysis and Computations 5(2), 278–318 (2017)",
+      "links": [
+        {
+          "label": "Open access",
+          "url": "https://link.springer.com/article/10.1007/s40072-016-0088-8"
+        }
+      ],
+      "arxiv": ""
+    },
+    {
+      "kind": "journal",
+      "title": "A Note on a Two-Temperature Model in Linear Thermoelasticity",
+      "authors": "S. Mukhopadyay, R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Math. Mech. Solids 22(5), 905–918 (2017)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1507.05411"
+        }
+      ],
+      "arxiv": "1507.05411"
+    },
+    {
+      "kind": "journal",
+      "title": "On a Connection between the Maxwell System, the Extended Maxwell System, the Dirac Operator and Gravito-Electromagnetism",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Math. Meth. Appl. Sci. 40(2), 415–434 (2017)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1406.2915"
+        }
+      ],
+      "arxiv": "1406.2915"
+    },
+    {
+      "kind": "journal",
+      "title": "Stabilization via Homogenization",
+      "authors": "M. Waurick",
+      "citation": "Applied Mathematics Letters 60, 101–107 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1602.03712"
+        }
+      ],
+      "arxiv": "1602.03712"
+    },
+    {
+      "kind": "journal",
+      "title": "On the homogenization of partial integro-differential-algebraic equations",
+      "authors": "M. Waurick",
+      "citation": "Operators and Matrices 10(2), 247–283 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1204.3768"
+        }
+      ],
+      "arxiv": "1204.3768"
+    },
+    {
+      "kind": "journal",
+      "title": "On well-posedness for some thermo-piezo-electric coupling models",
+      "authors": "A. J. Mulholland, R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Math. Meth. Appl. Sci. 39(15), 4375–4384 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1510.02601"
+        }
+      ],
+      "arxiv": "1510.02601"
+    },
+    {
+      "kind": "journal",
+      "title": "A differential equation with state-dependent delay from cell population biology",
+      "authors": "P. Getto, M. Waurick",
+      "citation": "Journal of Differential Equations 260(7), 6176–6200 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1411.3097"
+        }
+      ],
+      "arxiv": "1411.3097"
+    },
+    {
+      "kind": "journal",
+      "title": "On Abstract grad-div Systems",
+      "authors": "R. Picard, S. Seidler, S. Trostorff, M. Waurick",
+      "citation": "Journal of Differential Equations 260(6), 4888–4917 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1504.02456"
+        }
+      ],
+      "arxiv": "1504.02456"
+    },
+    {
+      "kind": "journal",
+      "title": "Perturbations of positive semigroups on Lp-spaces",
+      "authors": "C. Seifert, M. Waurick",
+      "citation": "Positivity 20(2), 467–481 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1412.5383"
+        }
+      ],
+      "arxiv": "1412.5383"
+    },
+    {
+      "kind": "journal",
+      "title": "On Some Models in Linear Thermo-Elasticity with Rational Material Laws",
+      "authors": "S. Mukhopadyay, R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Mathematics and Mechanics of Solids 21(9), 1149–1163 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1409.1128"
+        }
+      ],
+      "arxiv": "1409.1128"
+    },
+    {
+      "kind": "journal",
+      "title": "On a Comprehensive Class of Linear Control Problems",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "IMA Journal of Mathematical Control and Information 33(2), 257–291 (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1208.3140"
+        }
+      ],
+      "arxiv": "1208.3140"
+    },
+    {
+      "kind": "journal",
+      "title": "Boundary systems and (skew-)self-adjoint operators on infinite metric graphs",
+      "authors": "C. Schubert, C. Seifert, J. Voigt, M. Waurick",
+      "citation": "Mathematische Nachrichten 288(14–15), 1776–1785 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1308.2635"
+        }
+      ],
+      "arxiv": "1308.2635"
+    },
+    {
+      "kind": "journal",
+      "title": "A note on causality in Banach spaces",
+      "authors": "M. Waurick",
+      "citation": "Indagationes Mathematicae 26(2), 404–412 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1306.3851"
+        }
+      ],
+      "arxiv": "1306.3851"
+    },
+    {
+      "kind": "journal",
+      "title": "On Evolutionary Equations with Material Laws Containing Fractional Integrals",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Math. Meth. Appl. Sci. 38(15), 3141–3154 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1304.7620"
+        }
+      ],
+      "arxiv": "1304.7620"
+    },
+    {
+      "kind": "journal",
+      "title": "On Some Models for Elastic Solids with Micro-Structure",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "ZAMM 95(7), 664–689 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1312.1863"
+        }
+      ],
+      "arxiv": "1312.1863"
+    },
+    {
+      "kind": "journal",
+      "title": "On Non-Autonomous Integro-Differential-Algebraic Evolutionary Problems",
+      "authors": "M. Waurick",
+      "citation": "Mathematical Methods in the Applied Sciences 38(4), 665–676 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1307.2429"
+        }
+      ],
+      "arxiv": "1307.2429"
+    },
+    {
+      "kind": "journal",
+      "title": "G-convergence of linear differential equations",
+      "authors": "M. Waurick",
+      "citation": "Journal of Analysis and its Applications 33(4), 385–415 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1302.7207"
+        }
+      ],
+      "arxiv": "1302.7207"
+    },
+    {
+      "kind": "journal",
+      "title": "Homogenization in fractional elasticity",
+      "authors": "M. Waurick",
+      "citation": "SIAM J. Math. Anal. 46(2), 1551–1576 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1302.1731"
+        }
+      ],
+      "arxiv": "1302.1731"
+    },
+    {
+      "kind": "journal",
+      "title": "A note on elliptic type boundary value problems with maximal monotone relations",
+      "authors": "S. Trostorff, M. Waurick",
+      "citation": "Mathematische Nachrichten 287(13), 1545–1558 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1209.0402"
+        }
+      ],
+      "arxiv": "1209.0402"
+    },
+    {
+      "kind": "journal",
+      "title": "A Hilbert Space Perspective on Ordinary Differential Equations with Memory Term",
+      "authors": "A. Kalauch, R. Picard, S. Siegmund, S. Trostorff, M. Waurick",
+      "citation": "Journal of Dynamics and Differential Equations 26(2), 369–399 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1204.2924"
+        }
+      ],
+      "arxiv": "1204.2924"
+    },
+    {
+      "kind": "journal",
+      "title": "A Functional Analytic Perspective to Delay Differential Equations",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Oper. Matrices 8(1), 217–236 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1211.3894"
+        }
+      ],
+      "arxiv": "1211.3894"
+    },
+    {
+      "kind": "journal",
+      "title": "On a Class of Boundary Control Problems",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Oper. Matrices 8(1), 185–204 (2014)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1211.3634"
+        }
+      ],
+      "arxiv": "1211.3634"
+    },
+    {
+      "kind": "journal",
+      "title": "On Non-Autonomous Evolutionary Problems",
+      "authors": "R. Picard, S. Trostorff, M. Waurick, M. Wehowski",
+      "citation": "Journal of Evolution Equations 13, 751–776 (2013)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1302.1304"
+        }
+      ],
+      "arxiv": "1302.1304"
+    },
+    {
+      "kind": "journal",
+      "title": "Homogenization of a class of linear partial differential equations",
+      "authors": "M. Waurick",
+      "citation": "Asymptotic Analysis 82, 271–294 (2013)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "journal",
+      "title": "Solutions to problems with imprecise data - An engineering perspective to generalized uncertainty models",
+      "authors": "S. Pannier, M. Waurick, W. Graf, M. Kaliske",
+      "citation": "Mechanical Systems and Signal Processing 37(1–2), 105–120 (2013)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "journal",
+      "title": "A Hilbert Space Approach to Homogenization of Linear Ordinary Differential Equations Including Delay and Memory Terms",
+      "authors": "M. Waurick",
+      "citation": "Mathematical Methods in the Applied Sciences 35(9), 1067–1077 (2012)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Gaffney's Inequality and the Closed Range Property for the de Rham Complex in Unbounded Domains",
+      "authors": "Dirk Pauly and Marcus Waurick",
+      "citation": "PDEs, Operator Theory, and Mathematical Physics (2026)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2602.00581"
+        }
+      ],
+      "arxiv": "2602.00581"
+    },
+    {
+      "kind": "chapter",
+      "title": "Spatial Approximation for Evolutionary Equations",
+      "authors": "Andreas Buchinger, Christian Seifert, Sascha Trostorff, and Marcus Waurick",
+      "citation": "PDEs, Operator Theory, and Mathematical Physics (2026)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2512.15354"
+        }
+      ],
+      "arxiv": "2512.15354"
+    },
+    {
+      "kind": "chapter",
+      "title": "A quick guide to ordinary state-dependent delay differential equations",
+      "authors": "Bernhard Aigner and Marcus Waurick",
+      "citation": "IWOTA Proceedings 2024, Helsinki, accepted",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2410.20613"
+        }
+      ],
+      "arxiv": "2410.20613"
+    },
+    {
+      "kind": "chapter",
+      "title": "Asymptotic Stability of port-Hamiltonian Systems",
+      "authors": "M. Waurick and H. Zwart",
+      "citation": "Systems Theory and PDEs – Open Problems, Recent Results, and New Directions",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2210.11775"
+        }
+      ],
+      "arxiv": "2210.11775"
+    },
+    {
+      "kind": "chapter",
+      "title": "Homogenisation of parabolic/hyperbolic media",
+      "authors": "S. Franz and M. Waurick",
+      "citation": "BAIL 2018 (2020)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1810.01234"
+        }
+      ],
+      "arxiv": "1810.01234"
+    },
+    {
+      "kind": "chapter",
+      "title": "A Hilbert space approach to difference equations",
+      "authors": "K. Kitzing, R. Picard, S. Siegmund, S. Trostorff, M. Waurick",
+      "citation": "Difference equations, discrete dynamical systems and applications, 285–307 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1807.05824"
+        }
+      ],
+      "arxiv": "1807.05824"
+    },
+    {
+      "kind": "chapter",
+      "title": "Continuous dependence on the coefficients for a class of non-autonomous evolutionary equations",
+      "authors": "M. Waurick",
+      "citation": "Maxwell’s Equations Analysis and Numerics, 24 (2019)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1308.5566"
+        }
+      ],
+      "arxiv": "1308.5566"
+    },
+    {
+      "kind": "chapter",
+      "title": "On the Well-posedness of a Class of Non-Autonomous SPDEs: An Operator-Theoretical Perspective",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "GAMM-Mitteilungen 41(4), e201800014 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1804.03551"
+        }
+      ],
+      "arxiv": "1804.03551"
+    },
+    {
+      "kind": "chapter",
+      "title": "On operator norm convergence in time-dependent homogenisation problems",
+      "authors": "M. Waurick",
+      "citation": "PAMM 18 (2018)",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/pamm.201800009"
+        }
+      ],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "On Higher Index Differential-Algebraic-Equations in Infinite Dimensions",
+      "authors": "S. Trostorff and M. Waurick",
+      "citation": "The diversity and beauty of applied operator theory, 268, 477–486 (2018)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1710.08750"
+        }
+      ],
+      "arxiv": "1710.08750"
+    },
+    {
+      "kind": "chapter",
+      "title": "G-convergence and the weak operator topology",
+      "authors": "M. Waurick",
+      "citation": "PAMM 16, 883–884 (2016)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "On a Particular Construction of Skew-Selfadjoint Operator Matrices",
+      "authors": "R. Picard, S. Seidler, S. Trostorff, M. Waurick",
+      "citation": "PAMM 15, 695–696 (2015)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Well-posedness via Monotonicity. An Overview",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Operator semigroups meet complex analysis, harmonic analysis and mathematical physics, 250, 397–452 (2015)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1401.5294"
+        }
+      ],
+      "arxiv": "1401.5294"
+    },
+    {
+      "kind": "chapter",
+      "title": "Partial Differential Equations",
+      "authors": "D. McGhee, R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Mathematical Tools for Physicists, 2nd ed. (2014)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Mathematical Transformations",
+      "authors": "D. McGhee, R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Mathematical Tools for Physicists, 2nd ed. (2014)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "A note on causality in reflexive Banach spaces",
+      "authors": "M. Waurick",
+      "citation": "PAMM 14, 987–988 (2014)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Homogenization in Fractional Elasticity - One spatial dimension",
+      "authors": "M. Waurick",
+      "citation": "PAMM 13, 521–522 (2013)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "A note on a class of conservative, well-posed linear control systems",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "Progress in partial differential equations, 44, 261–286 (2013)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Well-posedness and Conservativity for Linear Control Systems (Part 1)",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "PAMM 12, 777–778 (2012)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "Well-posedness and Conservativity for Linear Control Systems (Part 2)",
+      "authors": "R. Picard, S. Trostorff, M. Waurick",
+      "citation": "PAMM 12, 779–780 (2012)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "On the well-posedness of evolutionary equations on infinite graphs",
+      "authors": "M. Waurick",
+      "citation": "Spectral Theory, Mathematical System Theory, Evolution Equations, Differential and Difference Equations, 221, 653–666 (2012)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "chapter",
+      "title": "A Note on Homogenization of Ordinary Differential Equations with Delay Term",
+      "authors": "M. Waurick, M. Kaliske",
+      "citation": "PAMM 11, 889–890 (2011)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "book",
+      "title": "The Callias Index Formula Revisited",
+      "authors": "Fritz Gesztesy and Marcus Waurick",
+      "citation": "Springer LNM 2157 (2016)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "book",
+      "title": "Homogenisation of Laminated Metamaterials and the Inner Spectrum",
+      "authors": "Marcus Waurick",
+      "citation": "SpringerBriefs in Mathematics (2025)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "book",
+      "title": "A Primer for a Secret Shortcut to PDEs of Mathematical Physics",
+      "authors": "Rainer Picard, Des McGhee, Sascha Trostorff, and Marcus Waurick",
+      "citation": "Birkhäuser (2020)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "book",
+      "title": "Evolutionary Equations",
+      "authors": "Christian Seifert, Sascha Trostorff, and Marcus Waurick",
+      "citation": "Birkhäuser (2022)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "edited",
+      "title": "Systems Theory and PDEs: Open Problems, Recent Results, and New Directions",
+      "authors": "Felix L. Schwenninger and Marcus Waurick (Eds.)",
+      "citation": "Trends in Mathematics, Birkhäuser (2024)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "edited",
+      "title": "PDEs, Operator Theory, and Mathematical Physics: A Tribute to the Scientific Work of Rainer Picard on the Occasion of His 80th Birthday",
+      "authors": "Sascha Trostorff and Marcus Waurick (Eds.)",
+      "citation": "Birkhäuser (2026)",
+      "links": [],
+      "arxiv": ""
+    },
+    {
+      "kind": "thesis",
+      "title": "On the continuous dependence on the coefficients of evolutionary equations",
+      "authors": "Marcus Waurick",
+      "citation": "Habilitation Thesis, TU Dresden (2016)",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1606.07731"
+        }
+      ],
+      "arxiv": "1606.07731"
+    },
+    {
+      "kind": "thesis",
+      "title": "Limiting Processes in Evolutionary Equations - A Hilbert Space Approach to Homogenization",
+      "authors": "Marcus Waurick",
+      "citation": "PhD Thesis, TU Dresden (2011)",
+      "links": [
+        {
+          "label": "Qucosa",
+          "url": "https://tud.qucosa.de/landing-page/?tx_dlf%5Bid%5D=https://tud.qucosa.de/api/qucosa%253A25547/mets"
+        }
+      ],
+      "arxiv": ""
+    },
+    {
+      "kind": "thesis",
+      "title": "Transport und Wellenausbreitung auf Pseudographen",
+      "authors": "Marcus Waurick",
+      "citation": "Diploma Thesis, TU Dresden (2009)",
+      "links": [],
+      "arxiv": ""
+    }
+  ]
+}

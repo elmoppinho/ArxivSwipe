@@ -1,0 +1,2 @@
+// No remote extensions or external font requests. SVG math is self-contained.
+window.MathJax={tex:{packages:['base','ams','newcommand','noundefined','boldsymbol','mathtools','textmacros'],inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true,maxBuffer:16384,maxMacros:1000},svg:{fontCache:'local'},startup:{typeset:false},options:{ignoreHtmlClass:'tex-ignore',processHtmlClass:'tex-render'}};
