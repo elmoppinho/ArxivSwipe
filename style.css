@@ -27,8 +27,21 @@
 .rejected-toolbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1a1c26;padding:8px 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);box-shadow:0 7px 10px #1a1c2690}
 .rejected-toolbar h2{flex:1;margin:0;font-size:19px;min-width:0}.rejected-toolbar button{flex:none;color:var(--mint);padding:9px 12px}.rejected-search-row{display:flex;gap:8px;align-items:center}.rejected-search-row input{min-width:0;flex:1;font-size:16px}.rejected-search-row button{flex:none}.event-website-title{color:var(--mint);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.event-link-icon{font-size:.85em;white-space:nowrap}
 
-/* 4.10.3 cyclic menu navigation and grant administration */
-.menu-swipe-hint{max-width:620px;margin:0 auto;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.6px;padding:8px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);touch-action:pan-y;user-select:none;}
-header{touch-action:pan-y}
+/* 4.10.3 grant administration */
 .research-switch{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.research-switch button{min-height:44px;font-size:13px}
 .grant-programme{color:var(--mint);margin-top:22px}.grant-card h3{margin:10px 0}.grant-card p{margin:7px 0}.grant-calendar{align-items:center;margin:10px 0;flex-wrap:wrap}.grant-calendar a{font-size:.88rem}.grant-calendar button{font-size:.82rem}#grantForm label,#grantHistoryForm label,#grantDocForm label{display:block;margin:10px 0}#grantForm label input,#grantHistoryForm label input,#grantDocForm label input:not([type=checkbox]){margin-top:5px}
+
+/* 4.10.4: iOS viewport stability. Do not prohibit intentional pinch zoom. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+/* Keep the animated card within its own paint area, in either swipe direction. */
+.deck{margin:0 0 1px;padding:0 3px 17px;min-width:0;max-width:100%;overflow:hidden}
+.paper{min-width:0;max-width:100%;touch-action:pan-y pinch-zoom}
+/* Prevent iOS focus zoom from inherited 13px form-label typography. */
+input:not([type=checkbox]):not([type=radio]),select,textarea,.source-import input[type=file],.event-field input,.event-field select,.event-field textarea,.rejected-search-row input{font-size:max(16px,1rem);min-width:0;max-width:100%}
+#grantForm,#grantHistoryForm,#grantDocForm,#modalbody{min-width:0;max-width:100%}
+#grantForm input,#grantHistoryForm input,#grantDocForm input,#grantForm select,#grantHistoryForm select,#grantDocForm select,#grantForm textarea,#grantHistoryForm textarea,#grantDocForm textarea{font-size:max(16px,1rem)}
+input[type=date],input[type=datetime-local]{min-inline-size:0}
+button,a{touch-action:manipulation}
+/* Nested title scroll areas must not hand horizontal card gestures to the browser. */
+.paper *{touch-action:pan-y pinch-zoom}

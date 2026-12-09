@@ -180,3 +180,11 @@ Der Headless-Browsertest gegen einen lokalen HTTP-Server wurde durch `ERR_BLOCKE
 ## 10. Events
 
 Konferenzen, Workshops und Seminare mit individuellem Teilnehmer-, Reise- und Vortragsdatensatz. Die Teilnehmerliste ist ein Homepage-Snapshot (aktuelle und ehemalige Mitglieder); externe Namen können ergänzt werden. Reisedaten sind standardmäßig mit Eventdaten verknüpft, individuell änderbar. Vortragstitel/Abstract unterstützen LaTeX. Teilnehmer-PDFs bleiben lokal und sind im Vollbackup enthalten. Proceedings-Reihe ist pro Event hinterlegbar. Kalenderexport (Google Calendar Vorlage bzw. ICS-Datei) ist nicht bidirektional; spätere Änderungen müssen auch im Kalender vorgenommen werden. Keine Abstracts oder PDFs im Kalenderexport.
+
+## 4.10.4 – Bedienung und iOS-Layout
+
+- Menüwechsel ausschließlich über die Navigationsleiste; kein Wischbereich und keine zyklischen Menügesten.
+- Verworfene Artikel: Suche und sichtbarer Zurück-Button bleiben, die Rand-Wischgeste entfällt.
+- Artikelkarten: links verwerfen, rechts merken; vertikales Scrollen und absichtliches Pinch-Zoom bleiben verfügbar. Die Kartenanimation ist auf den Kartenbereich begrenzt.
+- Eingabefelder mindestens 16 px (auch Drittmittel), Breitenbegrenzungen gegen seitlichen Überlauf. Keine Sperre des Benutzer-Zooms.
+- Datenbank, Datenformat und Workflows unverändert. Vor Aktualisierung externes Vollbackup prüfen.

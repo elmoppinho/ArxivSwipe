@@ -1,1 +1,10 @@
-Für bereits aktualisierte Version 4.10.2. Vollbackup erstellen und prüfen, Dateien im Repository ersetzen, Daily arXiv digest starten, bestehende Homescreen-App neu laden. Keine data/ Dateien oder Workflows ändern. Bei älterer Version Direktupdate verwenden.
+arXiv Swipe 4.10.4 – Bedienung und iOS-Layout
+
+1. Vollbackup in der bisherigen Homescreen-App erstellen, extern sichern und prüfen. App nicht löschen.
+2. Falls bereits 4.10.3 installiert: app.js, index.html, style.css, sw.js, package.json und README.md ersetzen. UPDATE.txt nicht hochladen.
+3. GitHub Actions > Daily arXiv digest > Run workflow; build und deploy kontrollieren.
+4. Bestehende Homescreen-App > Setup > App-Version neu laden. Version 4.10.4 kontrollieren.
+
+Kein Menüwechsel per Wischen mehr. Verworfene Artikel: Zurück-Taste und Suche bleiben, Wischgeste entfernt. Karten: links verwerfen, rechts merken. Formulare mindestens 16 px; Kartenanimation bleibt innerhalb des Kartenbereichs. Absichtliches Pinch-Zoom bleibt möglich.
+
+Datenbank und Workflows unverändert. Tests: JS-Syntax, bestehende Node-Tests, Chromium mit mobiler 390px-Ansicht und simuliertem Datenspeicher (beide Wischrichtungen, kein horizontaler Überlauf, deaktivierte Menügesten, Zurück, Feldgrößen >=16px) bestanden. iOS/Safari-Autozoom und Live-Deployment nicht getestet.

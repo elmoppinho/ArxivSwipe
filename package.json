@@ -1,2 +1,2 @@
-{"name":"arxiv-swipe-push","version":"4.10.3","private":true,"dependencies":{"web-push":"^3.6.7"},"scripts":{"keys":"node scripts/keys.cjs"}}
+{"name":"arxiv-swipe-push","version":"4.10.4","private":true,"dependencies":{"web-push":"^3.6.7"},"scripts":{"keys":"node scripts/keys.cjs"}}
 
