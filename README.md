@@ -1,3 +1,38 @@
+# arXiv Swipe 4.10.3 – Navigation und Drittmittel
+
+- Links über Artikelkarte: verwerfen; rechts: Match. Außerhalb der Karte links zum nächsten Hauptmenü, rechts zum vorherigen; Setup → Swipe bzw. Swipe → Setup. Kopfzeile und Wischleiste sind sichere Gestenflächen. Vertikales Scrollen sowie Bedienelemente werden nicht abgefangen.
+- Im Dialog der verworfenen Artikel: vom rechten Rand nach links zurück; Zurück-Schaltfläche und Suche bleiben erhalten.
+- My Research → Drittmittel → Anträge: nach Programm gruppiert, Fördergeber, Call-Website, PI/Co-PI, nächste Antragsfrist, Notizen; Statushistorie mit bearbeitbaren datierten Einträgen.
+- Mehrere Berichte, Begutachtungen, Anträge, Bescheide und andere Dokumente pro Antrag mit Datum, Frist, Notizen und optionalem PDF. Antrags- und Dokumentfristen können als ICS oder Google Calendar exportiert werden.
+- Antragsdaten und PDFs verbleiben in der bestehenden IndexedDB und werden in das Vollbackup aufgenommen. Alte Backups ohne grants werden mit leerer Antragsliste importiert. Keine fiktiven Anträge vorbefüllt.
+- Tests: JavaScript-Syntax; Chromium-UI mit simuliertem transaktionalem Datenspeicher (zyklische Navigation, Kartenentscheidung, Rücknavigation, Antrag anlegen/bearbeiten, Status, PDF, Backup-Validierung, Rollback). Kein Live-Deployment und kein iOS-Test.
+
+## Installation
+Bei bestehender 4.10.2: nach geprüftem Vollbackup app.js, research.js, index.html, style.css, sw.js und package.json ersetzen, Daily Digest ausführen, bestehende App neu laden. Bei älterer Version kumulatives Direktupdate inklusive Workflows verwenden. Die nachfolgende ältere Dokumentation beschreibt die Basisfunktionen; bei abweichenden Versionsnummern gilt 4.10.3.
+
+---
+
+# arXiv Swipe 4.10.2
+
+arXiv Swipe 4.10.2 – Suchfunktion und Navigation
+
+Änderungen:
+- Verworfene Artikel: lokale Suche nach Titel, Autoren, arXiv-ID, Abstract, Kommentaren, Kategorien und Datum. Akzente werden für die Suche normalisiert.
+- Fixierter Zurück-Button oben. Rechtswisch-Geste vom linken Rand des Dialogs (nicht auf Bedienelementen). Details → verworfene Liste → vorheriger Hauptbereich.
+- Suchtext, Tagesfilter und Scrollposition bleiben bei Rückkehr aus den Details erhalten.
+- Konferenzübersicht: Titel mit gültiger HTTP(S)-Website ist mintfarben, unterstrichen und öffnet die Website separat. Details weiterhin über Details.
+
+Update von 4.10.1:
+1. Vollbackup in der bestehenden Homescreen-App erstellen, extern sichern und prüfen.
+2. Nur app.js, style.css und sw.js auf GitHub im Hauptverzeichnis ersetzen.
+3. Daily arXiv digest ausführen; build und deploy kontrollieren.
+4. Bestehende App öffnen → Setup → App-Version neu laden. Version 4.10.2 kontrollieren.
+Die bestehende Homescreen-App nicht löschen. Keine neuen VAPID-Schlüssel, Secrets oder Workflows nötig, sofern das kumulative 4.10.1-Update bereits installiert ist.
+
+Tests: Chromium DOM/CSS mit simuliertem Speicher und synthetischen Artikeln (Suche, Filter, sichtbarer Zurück-Button, Rückkehr zur Scrollposition, synthetische Touch-Gesten, Escape, Event-Links). JavaScript-Syntax und vorhandene Parser-, Statistik-, Backup- und Feed-Tests erfolgreich. Vollständiges Deployment, echte iPhone-Gesten und Safari noch nicht verifiziert; Browser-Navigation zur Test-URL wurde von der Umgebung blockiert.
+
+---
+
 # arXiv Swipe 4.9 — konsolidiertes Release
 
 **Bestehendes Repository elmoppinho/ArxivSwipe:** Verwende bevorzugt das separate Update-Paket `ArxivSwipe_Update_4.9.zip`. Das vollständige Paket ist für Neuinstallationen gedacht und enthält eine leere `data/config.json` und einen leeren Archivindex. Diese Dateien dürfen bei einem Update nicht überschrieben werden.

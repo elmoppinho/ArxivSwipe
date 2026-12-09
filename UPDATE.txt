@@ -1,0 +1,1 @@
+Für bereits aktualisierte Version 4.10.2. Vollbackup erstellen und prüfen, Dateien im Repository ersetzen, Daily arXiv digest starten, bestehende Homescreen-App neu laden. Keine data/ Dateien oder Workflows ändern. Bei älterer Version Direktupdate verwenden.
