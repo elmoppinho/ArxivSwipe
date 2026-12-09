@@ -1,7 +1,8 @@
 name: Daily arXiv digest
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    # UTC: morning-focused retries (CET +1, CEST +2)
+    - cron: '37 2,5,7,11,17,23 * * *'
   workflow_dispatch:
     inputs:
       test_push:
@@ -18,11 +19,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       date: ${{ steps.digest.outputs.date }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Fetch and archive RSS
@@ -32,10 +34,7 @@ jobs:
         run: |
           mkdir -p data/days
           touch data/days/.gitkeep
-          old=$(python -c 'import json; print(next(iter(json.load(open("data/index.json"))["days"]), ""))')
           python scripts/fetch_arxiv.py
-          new=$(python -c 'import json; print(next(iter(json.load(open("data/index.json"))["days"]), ""))')
-          if [ "$old" != "$new" ] && [ -n "$new" ]; then echo "date=$new" >> "$GITHUB_OUTPUT"; fi
       - name: Refresh public bibliography (optional, keep snapshot on failure)
         continue-on-error: true
         run: |
@@ -45,7 +44,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/days data/index.json data/publications.json
+          git add data/days data/index.json data/publications.json data/sync-status.json
           if ! git diff --cached --quiet; then git commit -m 'Update arXiv archive'; git push; fi
       - name: Prepare Pages site
         run: |
@@ -53,13 +52,14 @@ jobs:
           cp index.html app.js research.js statistics.js review-mail.js math-config.js style.css sw.js manifest.webmanifest _site/
           cp -R data icons vendor _site/
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -70,13 +70,14 @@ jobs:
     needs: [build, deploy]
     if: ${{ needs.build.outputs.date != '' || inputs.test_push == true }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.ref_name }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm install --ignore-scripts
       - run: node scripts/push.cjs
         env:
