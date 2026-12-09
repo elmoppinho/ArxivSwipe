@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const ctx=vm.createContext({console,ReviewMail:require('../review-mail.js'),norm:x=>String(x).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),safeLink:x=>{try{let u=new URL(x);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}},URL});
+vm.runInContext(fs.readFileSync('research.js','utf8'),ctx);
+assert.equal(vm.runInContext(`resolveAuthor('A. Buchinger',{authors:'Andreas Buchinger, Marcus Waurick'})`,ctx),'Andreas Buchinger');
+assert.equal(vm.runInContext(`importValue({type:'url'},'javascript:alert(1)','link')`,ctx),null);
+assert.equal(vm.runInContext(`importValue({type:'date'},'14 days after 2026-12-02','due')`,ctx),'2026-12-16');
+assert.equal(vm.runInContext(`importValue({type:'date'},'within 14 days','due')`,ctx),null);
+assert.equal(vm.runInContext(`importValue({type:'checkbox'},false,'proceedings')`,ctx),false);
+assert.equal(vm.runInContext(`extractAcademicFields('Journal: AIMS Mathematics\\nTitle: Example\\nIf you accept, review within 14 days.','review','').journal`,ctx),'AIMS Mathematics');
+assert(!/data-chat-|bindImportChat|chat-assistant/.test(fs.readFileSync('research.js','utf8')));console.log('Import 4.9: author resolution, date, URL, boolean and review extraction passed; old dialog removed.');

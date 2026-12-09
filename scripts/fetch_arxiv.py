@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Archive official RSS announcement dates. All paths relative to repository."""
+from datetime import datetime, timezone
 import email.utils, json, os, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from collections import defaultdict
@@ -7,7 +8,7 @@ from html import unescape
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/'data'; DAYS=DATA/'days'
 CATS=['math.AP','math.FA','math-ph','math.SP']; ATOM='http://www.w3.org/2005/Atom'; ARX='http://arxiv.org/schemas/atom'
 def get(url):
-    req=urllib.request.Request(url,headers={'User-Agent':'arXivSwipe/1.0 (personal research digest; '+os.getenv('ARXIV_CONTACT','GitHub Actions')+')','Accept':'application/xml, application/atom+xml, application/rss+xml'})
+    req=urllib.request.Request(url,headers={'User-Agent':'arXivSwipe/4.9 (personal research digest; '+os.getenv('ARXIV_CONTACT','GitHub Actions')+')','Accept':'application/xml, application/atom+xml, application/rss+xml'})
     with urllib.request.urlopen(req,timeout=60) as r: return r.read()
 def clean(s): return ' '.join(unescape(s or '').split())
 def field(node,name):
@@ -53,23 +54,45 @@ def enrich(papers):
 
 def write(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def utcnow(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def run():
-    grouped=defaultdict(dict); feed_dates=[]
+    grouped=defaultdict(dict); feeds={}; started=utcnow()
+    status_path=DATA/'sync-status.json'
+    try: previous=json.loads(status_path.read_text())
+    except (OSError,ValueError): previous={}
     for cat in CATS:
-        d,items=parse_rss(get('https://rss.arxiv.org/rss/'+cat),cat);feed_dates.append(d)
-        for date,p in items:
-            k=p['id'];grouped[date][k]=merge(grouped[date][k],p) if k in grouped[date] else p
+        try:
+            d,items=parse_rss(get('https://rss.arxiv.org/rss/'+cat),cat)
+            feeds[cat]={'ok':True,'date':d,'count':len(items)}
+            # Even an empty issue is represented in the archive.
+            grouped[d]
+            for date,p in items:
+                k=p['id'];grouped[date][k]=merge(grouped[date][k],p) if k in grouped[date] else p
+        except Exception as exc:
+            feeds[cat]={'ok':False,'error':str(exc)[:240]}
+            print(f'::warning::{cat}: {exc}')
         time.sleep(3.2)
-    if len(set(feed_dates))!=1: raise RuntimeError(f'Feeds are not synchronized: {feed_dates}; retry later')
+    metadata_errors=0
     for date,ps in sorted(grouped.items()):
         path=DAYS/(date+'.json');old=json.loads(path.read_text()) if path.exists() else {'date':date,'papers':[]};allp={p['id']:p for p in old['papers']}
         for k,p in ps.items(): allp[k]=merge(allp[k],p) if k in allp else p
-        enrich(allp);write(path,{'date':date,'papers':sorted(allp.values(),key=lambda p:(p['type'],p['id']))})
-    # Retry missing comments in recent archived issues even after the RSS feed changes.
+        metadata_errors+=enrich(allp);write(path,{'date':date,'papers':sorted(allp.values(),key=lambda p:(p['type'],p['id']))})
     recent=sorted(DAYS.glob('*.json'),reverse=True)[:3]
     for path in recent:
         if path.stem in grouped:continue
         old=json.loads(path.read_text());ps={p['id']:p for p in old['papers']}
-        if any(not p.get('metadataComplete') for p in ps.values()):enrich(ps);write(path,{'date':old['date'],'papers':list(ps.values())})
-    days=sorted((p.stem for p in DAYS.glob('*.json')),reverse=True);write(DATA/'index.json',{'days':days});print('Archived dates:',days[:5])
+        if any(not p.get('metadataComplete') for p in ps.values()):metadata_errors+=enrich(ps);write(path,{'date':old['date'],'papers':list(ps.values())})
+    days=sorted((p.stem for p in DAYS.glob('*.json')),reverse=True);write(DATA/'index.json',{'days':days})
+    n=sum(v['ok'] for v in feeds.values()); dates={v['date'] for v in feeds.values() if v['ok']}; complete=n==len(CATS) and len(dates)==1
+    finished=utcnow(); event=os.getenv('GITHUB_EVENT_NAME','local')
+    runid=os.getenv('GITHUB_RUN_ID',''); record={'startedAt':started,'finishedAt':finished,'event':event,'runId':runid,'result':'ok' if complete else 'partial' if n else 'failed','feeds':feeds,'metadataErrors':metadata_errors,'latestDay':days[0] if days else None,'lastSuccessfulAt':finished if complete else previous.get('lastSuccessfulAt'),'lastScheduledAt':started if event=='schedule' else previous.get('lastScheduledAt'),'lastScheduledResult':('ok' if complete else 'partial' if n else 'failed') if event=='schedule' else previous.get('lastScheduledResult')}
+    # Notify once for a fully retrieved issue. A partial issue stays available but does not suppress a later complete notification.
+    complete_day=next(iter(dates)) if complete else None
+    last_notice=previous.get('lastCompleteDay');record['lastCompleteDay']=max(filter(None,[last_notice,complete_day]),default=None)
+    if complete_day and (not last_notice or complete_day>last_notice):
+        if os.getenv('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('date='+complete_day+'\n')
+    write(status_path,record);print('Archived dates:',days[:5]);print('RSS result:',record['result'])
+    if not complete:print('::warning::RSS incomplete; retained existing archive. See data/sync-status.json.')
+    return record
 if __name__=='__main__':run()

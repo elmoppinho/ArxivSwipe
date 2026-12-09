@@ -1,6 +1,35 @@
+# arXiv Swipe 4.9 — konsolidiertes Release
+
+**Bestehendes Repository elmoppinho/ArxivSwipe:** Verwende bevorzugt das separate Update-Paket `ArxivSwipe_Update_4.9.zip`. Das vollständige Paket ist für Neuinstallationen gedacht und enthält eine leere `data/config.json` und einen leeren Archivindex. Diese Dateien dürfen bei einem Update nicht überschrieben werden.
+
+## Upgrade von Version 4.x (auch 4.8.1)
+
+1. Auf dem iPhone in der bestehenden Homescreen-App: Setup → Vollbackup erstellen → in Dateien sichern → Datei prüfen. Die Datei enthält vertrauliche Daten (unverschlüsselt), nicht auf GitHub ablegen.
+2. Auf GitHub die Dateien aus `UPLOAD_IN_REPOSITORY` des Update-Pakets im Repository-Stamm hochladen (Unterordnerstruktur erhalten). Kein bestehendes `data/` ersetzen, weder `data/config.json`, `data/index.json`, `data/days/`, `data/network.json` noch `data/publications.json`. GitHub-Secrets und Variables unverändert lassen. Nicht das komplette Repository löschen.
+3. Beide Workflow-Dateien separat ersetzen: `WORKFLOWS_MANUELL/digest.yml.txt` vollständig nach `.github/workflows/digest.yml` kopieren, `network.yml.txt` nach `.github/workflows/network.yml`. Auf GitHub über Code → Datei → Stift → Commit changes; falls sie fehlen, Add file → Create new file und den kompletten Pfad eingeben. Die sichtbaren Textdateien sind nur Kopiervorlagen, nicht in den Repository-Stamm hochladen.
+4. Settings → Pages → Source: GitHub Actions. Dann Actions → Daily arXiv digest → Run workflow (main). Auf build und deploy achten. Das neue Status-JSON wird vom Workflow automatisch erstellt; eine Warnung wegen eines RSS-Fehlers bedeutet nicht zwangsläufig einen Deployment-Fehler.
+5. Bestehende Homescreen-App öffnen → Setup → App-Version neu laden. Falls noch eine alte Version angezeigt wird, nach erfolgreichem Deployment erneut neu laden. **App nicht löschen.** Version 4.9 muss in Setup sichtbar sein. Die IndexedDB `arxiv-swipe`, die Stores und das Backup-Format bleiben unverändert. Nur bei fehlenden Daten die geprüfte Sicherung importieren.
+6. Push: bestehende Subscription/VAPID-Konfiguration unverändert. Bei neuer Homescreen-Installation ggf. neu registrieren und das entsprechende Secret aktualisieren. Test-Push ist optional.
+
+## Was ist neu?
+
+- Keine Chat-Oberfläche mehr. Einheitlicher Import aus E-Mail, Text, Webseite oder Datei, Vorschlagsliste mit alter Angabe bei Konflikten; widersprechende vorhandene Angaben sind standardmäßig nicht ausgewählt. JSON-Import bleibt optional; kein externer KI-Dienst. Erkennung ist heuristisch; CORS/Login können direkten Webseitenabruf verhindern. Manuelle Korrektur immer möglich.
+- Corresponding Author pro Einreichung und direkt zugänglich; Journal-Daten und einzelne Historieneinträge bearbeitbar. Die bestehende Datumsvalidierung bleibt erhalten.
+- Erneuern oben rechts: Workflow tatsächlich starten (GitHub API) oder nur das Archiv abgleichen; kein Cache beim expliziten Archivabgleich. Für direkte Auslösung ein Fine-grained Personal Access Token nur für ArxivSwipe mit Actions: Read and write. Nur im Arbeitsspeicher der Sitzung, nie in Backup, Quellcode oder GitHub-Secret. Alternativ GitHub öffnen und Run workflow klicken. Ein Token ermöglicht Aktionen im Repository; entsprechend beschränken und bei Bedarf widerrufen.
+- Setup: veröffentlichter Abrufstatus, Zeitpunkt, Auslöser, letzter vollständiger/automatischer Abruf und Ergebnis, Ergebnis je Feed, neueste lokale und serverseitige Ausgabe. Der Status erscheint nach dem ersten Deployment mit 4.9. Er zeigt veröffentlichte Abrufresultate, nicht jeden fehlgeschlagenen GitHub-Job; für Job- oder Deployment-Fehler GitHub Actions prüfen. Ein grüner Workflow allein beweist keinen vollständigen RSS-Abruf.
+- Zeitplan 02:37, 05:37, 08:37, 11:37, 17:37, 23:37 UTC (Winterzeit: 03:37, 06:37, 09:37, 12:37, 18:37, 00:37; Sommerzeit +1 h). GitHub kann geplante Läufe verzögern oder auslassen. Manuell jederzeit abrufbar.
+- Einzelne RSS-Fehler oder unterschiedliche Ausgabedaten verhindern nicht mehr das Archivieren erfolgreicher Feeds. Vollständige Ausgabe erst bei vier synchronen erfolgreichen Feeds; Fehler sind sichtbar. Die Benachrichtigung wird beim ersten vollständigen Abruf einer neueren Ausgabe ausgelöst, keine Zustellgarantie bei fehlgeschlagenem Push/Deployment. RSS-Archiv kann ältere, bereits aus RSS verschwundene Ausgaben nicht nachträglich rekonstruieren; dafür E-Mail-Import verwenden.
+- Workflows mit neueren Actions-Versionen und expliziter Veröffentlichung aller App-Dateien inklusive statistics.js; versionierter App-Shell-Cache, ohne Löschung von IndexedDB. Persönliche Daten und PDFs bleiben lokal.
+
+## Tests
+
+Vom Repository-Stamm aus: `node scripts/test_research.cjs`, `node scripts/test_statistics.cjs`, `node scripts/test_review_mail.cjs`, `node scripts/test_import49.cjs`, `node scripts/test_app49.cjs`, `python3 scripts/test_feed.py`, `python3 scripts/test_release49.py`. Alle diese Tests waren bei der Erstellung erfolgreich, ebenso `node --check` für die App-JavaScript-Dateien und YAML-Parsing. Testdaten sind synthetisch, kein echter GitHub-Push und kein Live-RSS-Test. Ein zusätzlicher Browser-Integrationstest `python3 scripts/test_browser.py` (Playwright, Chromium, ggf. CHROMIUM_PATH) ist enthalten, konnte hier nicht durchlaufen, weil Chromium den lokalen HTTP-Aufruf mit ERR_BLOCKED_BY_ADMINISTRATOR verweigerte. iOS/Safari- und echtes Deployment-Verhalten bleiben zu testen.
+
+## Handbuch
+
 # arXiv Swipe · Research Radar
 
-Eine private iPhone-PWA für math.AP (Analysis of PDEs), math.FA (Functional Analysis), math-ph (Mathematical Physics) und math.SP (Spectral Theory). Dark Mode, Swipe, Tagesarchiv, Super Matches, Telegram-Export und lokale Gutachtenverwaltung. Keine Tracker, keine extern geladenen Skripte und kein KI-Dienst. MathJax 3.2.1 (SVG, Apache-2.0) wird lokal mitgeliefert. Die App speichert persönliche Daten in IndexedDB auf dem Gerät. Öffentliche arXiv-Metadaten und das Autorennetz liegen in GitHub; **keine Gutachten oder persönliche Entscheidungen dort hochladen.**
+Eine private iPhone-PWA für math.AP (Analysis of PDEs), math.FA (Functional Analysis), math-ph (Mathematical Physics) und math.SP (Spectral Theory). Dark Mode, Swipe, Tagesarchiv, Super Matches, Telegram-Export und lokale Gutachtenverwaltung. Keine Tracker, keine extern geladenen Skripte und kein KI-Dienst. MathJax 3.2.1 (SVG, Apache-2.0) wird lokal mitgeliefert. Die App speichert persönliche Daten in IndexedDB auf dem Gerät. Die manuelle Workflow-Auslösung ist auf elmoppinho/ArxivSwipe (main) eingestellt; für ein anderes Repository DIGEST_REPO und den Branch im App-Code anpassen. Öffentliche arXiv-Metadaten und das Autorennetz liegen in GitHub; **keine Gutachten oder persönliche Entscheidungen dort hochladen.**
 
 ## 1. Installation auf GitHub (Mac)
 
@@ -25,9 +54,9 @@ Alternativ GitHub Desktop verwenden. Beim manuellen Browser-Upload unbedingt `.g
 
 - Links verwerfen, rechts merken; alternativ × und ♡. Das mittlere Symbol macht die letzte Entscheidung rückgängig. Tippen öffnet Abstract, arXiv-Kommentare, ID, Kategorien und Links.
 - Das Archiv enthält die **offiziellen Announcement-Daten** der RSS-Einträge (nicht Einreichungsdaten). Kategorien überlappen; die gleiche arXiv-Version kommt pro Tag nur einmal vor. Replacements sind standardmäßig ausgeblendet und im Setup aktivierbar.
-- Alle Ausgaben werden seit dem ersten erfolgreichen Import gespeichert, auch wenn die App tagelang nicht geöffnet wird. Der Workflow fragt alle drei Stunden ab. Vergangene Ausgaben vor der Inbetriebnahme werden nicht rekonstruiert. Ausfälle des Workflows länger als das RSS-Fenster können Lücken erzeugen. GitHub kann zeitgesteuerte Workflows bei Inaktivität deaktivieren; gelegentlich unter Actions prüfen.
+- Alle Ausgaben werden seit dem ersten erfolgreichen Import gespeichert, auch wenn die App tagelang nicht geöffnet wird. Der Workflow fragt sechs Mal täglich nach dem oben angegebenen Zeitplan ab. Vergangene Ausgaben vor der Inbetriebnahme werden nicht rekonstruiert. Ausfälle des Workflows länger als das RSS-Fenster können Lücken erzeugen. GitHub kann zeitgesteuerte Workflows bei Inaktivität deaktivieren; gelegentlich unter Actions prüfen.
 - Matches: nach Tag filtern, TXT herunterladen, Text kopieren oder iOS-Teilen-Menü (Telegram auswählen). Keine automatische Veröffentlichung. Telegram-Längenlimits können bei langen Listen mehrere Nachrichten oder TXT-Export erforderlich machen. Die TXT-Datei wird beim Export aus der persistenten Matchliste erzeugt.
-- Offline: Ausgaben, Entscheidungen und lokal importierte PDFs bleiben im Browser-Speicher. Keine Garantie gegen Löschung durch iOS; gelegentlich JSON-Backup exportieren. Das Backup enthält keine PDF-Dateien und ist wegen vertraulicher Gutachten sicher zu verwahren.
+- Offline: Ausgaben, Entscheidungen und lokal importierte PDFs bleiben im Browser-Speicher. Keine Garantie gegen Löschung durch iOS; gelegentlich JSON-Backup exportieren. Das Vollbackup (Format 2) enthält auch die lokal gespeicherten PDFs und ist wegen vertraulicher Gutachten sicher zu verwahren.
 - PDF: arXiv öffnen; direkter Offline-Download nur bei erlaubtem CORS. Sonst PDF in Safari öffnen, in Dateien speichern und über PDF importieren lokal in der App hinterlegen. Lokale PDFs öffnen im PDF-Viewer des Browsers bzw. als Download. Kein Drittanbieter-Proxy.
 
 ## 3. Push auf dem iPhone (optional, einmalig)
@@ -59,7 +88,7 @@ Super Match: Titel-Treffer 4 Punkte, Abstract-Treffer 2, Kernbegriffe zusätzlic
 
 ## 5. Reviews und Referee Reports
 
-### E-Mail-Import (neu in V2)
+### E-Mail-Import
 
 1. In Apple Mail die Gutachtenanfrage öffnen, Text auswählen und kopieren. In arXiv Swipe → Reviews → **E-Mail** den Text einfügen. Alternativ eine `.eml`-Datei in Dateien speichern und über den Datei-Import auswählen (z.B. auf dem Mac aus Mail exportiert). Die PWA kann auf iOS nicht direkt auf das Mailpostfach zugreifen.
 2. „Informationen erkennen“ wählen. Der lokale regelbasierte Parser versucht Titel, Journal, Autoren, Editor, Manuskript-ID, Antwortfrist, Gutachtenfrist, Editorial- und PDF-Link sowie Betreff/Absender zu erkennen. Unklare Fristen bleiben leer (z.B. relative Fristen oder mehrdeutige numerische Daten). Alle Felder vor Speicherung prüfen. Links aus E-Mails vor Öffnen auf Echtheit prüfen; die App öffnet keine Links automatisch.
@@ -83,16 +112,13 @@ Im Browser http://localhost:8000 öffnen. Die eigentliche Datenerfassung (`pytho
 
 Quellen: https://info.arxiv.org/help/rss.html · https://info.arxiv.org/help/api/user-manual.html · https://help.openalex.org/api/ · https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers
 
-## 7. Mathematik und Update von V1
+## 7. Mathematik
 
-- Abstracts und Titel in der Detailansicht werden lokal mit MathJax als SVG dargestellt. Unterstützt werden `$...$`, `$$...$$`, `\(...\)` und `\[...\]`, gängige AMS-Befehle und lokale Makros. Unbekannte Befehle können ungerendert bzw. als Fehler angezeigt werden; es wird kein beliebiges LaTeX-Dokument kompiliert. Lange Displayformeln sind horizontal scrollbar.
+- Abstracts und Titel (auch auf Swipe-Karten und in Listen) werden lokal mit MathJax als SVG dargestellt. Unterstützt werden `$...$`, `$$...$$`, `\(...\)` und `\[...\]`, gängige AMS-Befehle und lokale Makros. Unbekannte Befehle können ungerendert bzw. als Fehler angezeigt werden; es wird kein beliebiges LaTeX-Dokument kompiliert. Lange Displayformeln sind horizontal scrollbar.
 - Die MathJax-Datei ist Bestandteil des App-Shell-Caches. Nach einem erfolgreichen Online-Start und abgeschlossener Service-Worker-Installation sind auch Formeln offline verfügbar.
-- Für ein V1-Update zuerst lokales Backup exportieren. Dateien im bestehenden Repository ersetzen/ergänzen (insbesondere `vendor/`, `review-mail.js`, `math-config.js` und `.github/workflows/`), **vorhandene `data/days/`, `data/index.json`, `data/network.json`, `data/config.json` und Secrets nicht durch leere Startdateien ersetzen**. Danach Workflow ausführen und PWA erneut online öffnen. Der IndexedDB-Name bleibt unverändert. V1-Tage können die beiden neuen Kategorien nicht rückwirkend vollständig enthalten; alte Entscheidungen bleiben gespeichert. Reine math.OA-Einträge werden in der Swipe-Liste ausgeblendet.
-- Tests: `node scripts/test_review_mail.cjs` und `cd scripts && python -m unittest test_feed.py`.
+## 8. My Research
 
-## Version 3.0 – My Research
-
-Neue Registerkarte **My Research** mit den Ansichten Manuskripte und Publikationen.
+Registerkarte **My Research** mit den Ansichten Manuskripte, Publikationen und Statistik.
 
 - `data/publications.json` enthält den öffentlichen Stand der Homepage `https://www.marcus-waurick.de/team` (Abruf 1.12.2026): 11 Preprints und 92 weitere bibliografische Einträge, einschließlich angenommener Beiträge und Abschlussarbeiten. Direkte Links sind bei 82 der 103 Einträge hinterlegt. Bei einem fehlenden direkten Link steht die Homepage als Quelle zur Verfügung. Ein auf der Homepage fehlerhaft auf die Homepage zurückführender arXiv-Link wurde nicht als Paper-Link übernommen.
 - Preprints werden beim Laden in den persönlichen Manuskriptbestand übernommen; arXiv-ID (ohne Versionssuffix) und normalisierter Titel verhindern Dubletten. Kein unbekannter Einreichungsstatus wird als tatsächliche Einreichung interpretiert. Zusätzlich können eigene Manuskripte ohne arXiv-ID angelegt werden.
@@ -100,11 +126,9 @@ Neue Registerkarte **My Research** mit den Ansichten Manuskripte und Publikation
 - E-Mail-Import für eigene Einreichungen: Nachrichtentext einfügen, Manuskript wählen, erkannte Angaben und Status prüfen und entweder eine neue Einreichung oder ein Ereignis ergänzen. Datums- und Fristfelder werden bewusst manuell bestätigt bzw. eingetragen. Keine direkte Mailbox-Anbindung.
 - Publikationen lassen sich nach Typ, Autor, Titel, Journal und Jahr durchsuchen; Referenzen kopieren, arXiv/DOI öffnen, PDF manuell importieren bzw. bei zulässigem CORS herunterladen. Lokale PDFs bleiben im Browser.
 - Der öffentliche Abgleich ist Bestandteil des Digest-Workflows. `scripts/refresh_publications.py` versucht die nummerierten Journal-, Kapitel- und Preprintlisten zu aktualisieren. Bei unklarer HTML-Struktur oder unplausibler Liste bleibt der bisherige Snapshot erhalten; der Workflow meldet einen Warnhinweis. Bücher, herausgegebene Bände und Abschlussarbeiten sind kuratiert und müssen bei Änderungen manuell in `data/publications.json` angepasst werden. Der Live-Abruf ist in der Entwicklungsumgebung nicht möglich gewesen; die Schutzprüfungen wurden mit einer synthetischen HTML-Liste getestet. Ein Homepage-Abgleich markiert mögliche veröffentlichte Manuskripte zur Bestätigung, löscht aber keine private Historie.
-- Private Daten (Manuskripte, Journal-Historien, E-Mails, Links, PDFs) bleiben in IndexedDB. Metadaten sind im lokalen JSON-Backup enthalten; PDFs separat sichern. JSON-Backups sind vertraulich und nicht verschlüsselt; niemals in das öffentliche Repository laden. Bei Update dieselbe GitHub-Pages-Adresse nutzen und vorab Backup exportieren.
+- Private Daten (Manuskripte, Journal-Historien, E-Mails, Links, PDFs) bleiben in IndexedDB. Metadaten und lokale PDFs sind im Vollbackup (Format 2) enthalten. JSON-Backups sind vertraulich und nicht verschlüsselt; niemals in das öffentliche Repository laden. Bei Update dieselbe GitHub-Pages-Adresse nutzen und vorab Backup exportieren.
 
-**Update V2 → V3:** neue Dateien über die vorhandenen kopieren; bestehende `data/days`, `data/index.json`, `data/network.json`, `data/config.json` und GitHub-Secrets beibehalten. Workflow manuell starten, App online öffnen, ggf. erneut öffnen, damit der neue Service Worker aktiv wird. Die IndexedDB-Version bleibt 1; neue Metadatenfelder werden beim Laden ergänzt.
-
-## Version 4.0 – persönliche Forschungsstatistik
+## 9. Persönliche Forschungsstatistik
 
 Unter **My Research → Statistik** befindet sich ein lokal berechnetes Dashboard. Die bestehende IndexedDB und die Backup-Struktur bleiben unverändert. Beim Update das bisherige Repository aktualisieren, öffentliche `data/days/`, `data/index.json`, `data/config.json` und eigene Netzwerkliste erhalten (nicht mit leeren Beispieldateien überschreiben). Der Service Worker lädt `statistics.js` in den Offline-Cache.
 
@@ -117,3 +141,7 @@ Unter **My Research → Statistik** befindet sich ein lokal berechnetes Dashboar
 Tests: `node scripts/test_statistics.cjs` (synthetische Einreichungen und vorhandene Bibliografie), `node scripts/test_research.cjs`, `node scripts/test_review_mail.cjs`, `python scripts/test_feed.py`. Das Dashboard überträgt keine privaten Daten an einen Server. Die Publikationszahlen entsprechen dem gespeicherten Homepage-Stand, nicht einem neuen Live-Abruf.
 
 Der Headless-Browsertest gegen einen lokalen HTTP-Server wurde durch `ERR_BLOCKED_BY_ADMINISTRATOR` verhindert. Die Rechenlogik und bestehende Parser-Tests sind erfolgreich; Safari- und Offline-Funktion im installierten Web-App-Kontext müssen noch praktisch geprüft werden.
+
+## 10. Events
+
+Konferenzen, Workshops und Seminare mit individuellem Teilnehmer-, Reise- und Vortragsdatensatz. Die Teilnehmerliste ist ein Homepage-Snapshot (aktuelle und ehemalige Mitglieder); externe Namen können ergänzt werden. Reisedaten sind standardmäßig mit Eventdaten verknüpft, individuell änderbar. Vortragstitel/Abstract unterstützen LaTeX. Teilnehmer-PDFs bleiben lokal und sind im Vollbackup enthalten. Proceedings-Reihe ist pro Event hinterlegbar. Kalenderexport (Google Calendar Vorlage bzw. ICS-Datei) ist nicht bidirektional; spätere Änderungen müssen auch im Kalender vorgenommen werden. Keine Abstracts oder PDFs im Kalenderexport.
