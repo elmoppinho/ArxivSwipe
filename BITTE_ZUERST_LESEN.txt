@@ -1,0 +1,16 @@
+arXiv Swipe 4.10.2 – Suchfunktion und Navigation
+
+Änderungen:
+- Verworfene Artikel: lokale Suche nach Titel, Autoren, arXiv-ID, Abstract, Kommentaren, Kategorien und Datum. Akzente werden für die Suche normalisiert.
+- Fixierter Zurück-Button oben. Rechtswisch-Geste vom linken Rand des Dialogs (nicht auf Bedienelementen). Details → verworfene Liste → vorheriger Hauptbereich.
+- Suchtext, Tagesfilter und Scrollposition bleiben bei Rückkehr aus den Details erhalten.
+- Konferenzübersicht: Titel mit gültiger HTTP(S)-Website ist mintfarben, unterstrichen und öffnet die Website separat. Details weiterhin über Details.
+
+Update von 4.10.1:
+1. Vollbackup in der bestehenden Homescreen-App erstellen, extern sichern und prüfen.
+2. Nur app.js, style.css und sw.js auf GitHub im Hauptverzeichnis ersetzen.
+3. Daily arXiv digest ausführen; build und deploy kontrollieren.
+4. Bestehende App öffnen → Setup → App-Version neu laden. Version 4.10.2 kontrollieren.
+Die bestehende Homescreen-App nicht löschen. Keine neuen VAPID-Schlüssel, Secrets oder Workflows nötig, sofern das kumulative 4.10.1-Update bereits installiert ist.
+
+Tests: Chromium DOM/CSS mit simuliertem Speicher und synthetischen Artikeln (Suche, Filter, sichtbarer Zurück-Button, Rückkehr zur Scrollposition, synthetische Touch-Gesten, Escape, Event-Links). JavaScript-Syntax und vorhandene Parser-, Statistik-, Backup- und Feed-Tests erfolgreich. Vollständiges Deployment, echte iPhone-Gesten und Safari noch nicht verifiziert; Browser-Navigation zur Test-URL wurde von der Umgebung blockiert.

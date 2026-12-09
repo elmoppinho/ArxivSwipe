@@ -1,4 +1,4 @@
-const CACHE='arxiv-swipe-v4.10.1';const SHELL=['./','index.html','style.css','app.js','research.js','statistics.js','data/publications.json','review-mail.js','math-config.js','vendor/tex-svg-full.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const CACHE='arxiv-swipe-v4.10.2';const SHELL=['./','index.html','style.css','app.js','research.js','statistics.js','data/publications.json','review-mail.js','math-config.js','vendor/tex-svg-full.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('arxiv-swipe-')&&k!==CACHE).map(k=>caches.delete(k))))])));
 // Versioned shell: avoid mixing JS from different releases. Archive data remains network-first.

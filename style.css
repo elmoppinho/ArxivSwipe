@@ -22,3 +22,7 @@
 /* 4.10: separate share controls; uncertain name matches */
 .paper-share{margin-top:8px}.paper-list-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.paper-list-actions button{white-space:nowrap;font-size:.78rem;padding:8px 10px}.authors .possible-author{text-decoration:underline dotted;text-underline-offset:3px}.authors sup{font-size:.65em;margin-left:2px}.network-entry{padding:10px 12px;margin:6px 0}.network-entry p{margin:4px 0 0}
 .listitem>.paper-list-actions{flex:0 0 auto;min-width:0}.paper-list-actions button{min-height:36px}
+
+/* 4.10.2: searchable rejected archive and contextual back navigation */
+.rejected-toolbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1a1c26;padding:8px 0 10px;margin:0 0 10px;border-bottom:1px solid var(--line);box-shadow:0 7px 10px #1a1c2690}
+.rejected-toolbar h2{flex:1;margin:0;font-size:19px;min-width:0}.rejected-toolbar button{flex:none;color:var(--mint);padding:9px 12px}.rejected-search-row{display:flex;gap:8px;align-items:center}.rejected-search-row input{min-width:0;flex:1;font-size:16px}.rejected-search-row button{flex:none}.event-website-title{color:var(--mint);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.event-link-icon{font-size:.85em;white-space:nowrap}
