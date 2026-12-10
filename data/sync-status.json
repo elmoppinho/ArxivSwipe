@@ -1,35 +1,35 @@
 {
-  "startedAt": "2026-12-10T01:42:13+00:00",
-  "finishedAt": "2026-12-10T01:42:27+00:00",
-  "event": "schedule",
-  "runId": "48450541895",
+  "startedAt": "2026-12-10T07:14:59+00:00",
+  "finishedAt": "2026-12-10T07:15:33+00:00",
+  "event": "workflow_dispatch",
+  "runId": "48494004039",
   "result": "ok",
   "feeds": {
     "math.AP": {
       "ok": true,
-      "date": "2026-12-09",
-      "count": 73
+      "date": "2026-12-10",
+      "count": 114
     },
     "math.FA": {
       "ok": true,
-      "date": "2026-12-09",
-      "count": 49
+      "date": "2026-12-10",
+      "count": 38
     },
     "math-ph": {
       "ok": true,
-      "date": "2026-12-09",
-      "count": 74
+      "date": "2026-12-10",
+      "count": 52
     },
     "math.SP": {
       "ok": true,
-      "date": "2026-12-09",
-      "count": 16
+      "date": "2026-12-10",
+      "count": 6
     }
   },
   "metadataErrors": 0,
-  "latestDay": "2026-12-09",
-  "lastSuccessfulAt": "2026-12-10T01:42:27+00:00",
+  "latestDay": "2026-12-10",
+  "lastSuccessfulAt": "2026-12-10T07:15:33+00:00",
   "lastScheduledAt": "2026-12-10T01:42:13+00:00",
   "lastScheduledResult": "ok",
-  "lastCompleteDay": "2026-12-09"
+  "lastCompleteDay": "2026-12-10"
 }
