@@ -1,3 +1,12 @@
+## 4.10.5 – Reparatur von App-Start und Synchronisierung
+
+- Versionsgebundener App-Shell-Cache, alter Cache bleibt erhalten; neue Shell wird nur nach vollständig geladenen Dateien aktiviert.
+- Startdiagnose und Wiederholungsfunktion statt leerer Seite.
+- Letzter veröffentlichter manueller Abruf und lokaler erfolgreicher Archivabgleich separat; letzter manueller Abruf bleibt bei geplanten Durchläufen erhalten.
+- Abgleich bei Rückkehr aus GitHub auch im Abrufdialog.
+- Keine Änderung an IndexedDB, Backup-Format oder Push-Konfiguration.
+- Simulierte Tests: `node scripts/test_repair4105.cjs`, `python scripts/test_release49.py`. Browserintegration `python scripts/test_repair4105.py` (in Testumgebung blockiert).
+
 # arXiv Swipe 4.10.3 – Navigation und Drittmittel
 
 - Links über Artikelkarte: verwerfen; rechts: Match. Außerhalb der Karte links zum nächsten Hauptmenü, rechts zum vorherigen; Setup → Swipe bzw. Swipe → Setup. Kopfzeile und Wischleiste sind sichere Gestenflächen. Vertikales Scrollen sowie Bedienelemente werden nicht abgefangen.

@@ -1,16 +1,16 @@
-arXiv Swipe 4.10.2 – Suchfunktion und Navigation
+arXiv Swipe 4.10.5 – Reparatur App-Start / Synchronisierung
 
-Änderungen:
-- Verworfene Artikel: lokale Suche nach Titel, Autoren, arXiv-ID, Abstract, Kommentaren, Kategorien und Datum. Akzente werden für die Suche normalisiert.
-- Fixierter Zurück-Button oben. Rechtswisch-Geste vom linken Rand des Dialogs (nicht auf Bedienelementen). Details → verworfene Liste → vorheriger Hauptbereich.
-- Suchtext, Tagesfilter und Scrollposition bleiben bei Rückkehr aus den Details erhalten.
-- Konferenzübersicht: Titel mit gültiger HTTP(S)-Website ist mintfarben, unterstrichen und öffnet die Website separat. Details weiterhin über Details.
+NICHT die alte Homescreen-App löschen, keine Safari-Websitedaten löschen.
+Wenn die App noch zugänglich ist: Setup → Vollbackup erstellen und prüfen.
 
-Update von 4.10.1:
-1. Vollbackup in der bestehenden Homescreen-App erstellen, extern sichern und prüfen.
-2. Nur app.js, style.css und sw.js auf GitHub im Hauptverzeichnis ersetzen.
-3. Daily arXiv digest ausführen; build und deploy kontrollieren.
-4. Bestehende App öffnen → Setup → App-Version neu laden. Version 4.10.2 kontrollieren.
-Die bestehende Homescreen-App nicht löschen. Keine neuen VAPID-Schlüssel, Secrets oder Workflows nötig, sofern das kumulative 4.10.1-Update bereits installiert ist.
+Bei 4.10.4: alle Dateien im kleinen Update in ihren bestehenden Pfaden ersetzen (app.js, index.html, research.js, sw.js, package.json, README.md, scripts/fetch_arxiv.py). Die Testskripte im Ordner scripts sind optional für die Installation.
+Bei älteren Versionen: Inhalt von UPLOAD_IN_REPOSITORY hochladen und ggf. die beiden Workflows aus WORKFLOWS_MANUELL übernehmen (bei bereits installiertem 4.9 oder neuer nicht erforderlich).
+Keine data-Dateien, Secrets oder VAPID-Schlüssel ersetzen.
 
-Tests: Chromium DOM/CSS mit simuliertem Speicher und synthetischen Artikeln (Suche, Filter, sichtbarer Zurück-Button, Rückkehr zur Scrollposition, synthetische Touch-Gesten, Escape, Event-Links). JavaScript-Syntax und vorhandene Parser-, Statistik-, Backup- und Feed-Tests erfolgreich. Vollständiges Deployment, echte iPhone-Gesten und Safari noch nicht verifiziert; Browser-Navigation zur Test-URL wurde von der Umgebung blockiert.
+https://github.com/elmoppinho/ArxivSwipe/upload/main
+Dann https://github.com/elmoppinho/ArxivSwipe/actions/workflows/digest.yml → Run workflow, main.
+Build und Deploy müssen erfolgreich sein. Die Statusdatei https://elmoppinho.github.io/ArxivSwipe/data/sync-status.json muss den neuen finishedAt und runId zeigen.
+Auf dem iPhone die alte App vollständig aus dem App-Umschalter schließen und online neu öffnen. Falls Setup erreichbar: App-Version neu laden. Wenn weiter weiß, erneut vollständig schließen und öffnen; keine App löschen. Die Safari-URL https://elmoppinho.github.io/ArxivSwipe/?arxivFresh=4105 ist eine Diagnose des veröffentlichten Standes, nicht zwingend derselbe private Datenspeicher. Wenn Safari funktioniert, die Homescreen-App aber nicht, bitte Screenshot melden.
+Setup → Archiv synchronisieren: der letzte manuelle Abruf, der veröffentlichte RSS-Status und lokale Archivabgleich werden getrennt angezeigt. Wenn ein automatischer Abruf den manuellen Status noch vor Installation der Reparatur überschrieben hat, ist der frühere manuelle Status nur in GitHub rekonstruierbar.
+
+Tests: Syntax, simulierte Worker-Installation (fehlende Datei / alte Cache-Erhaltung / versionierte Assets), Status bei nachfolgendem planmäßigen Abruf, bisheriger Newsletter-/Backup-Roundtrip bestanden. Chromium-Live-Navigation wurde durch Testumgebung blockiert; iOS und Live-Deployment nicht verifiziert.

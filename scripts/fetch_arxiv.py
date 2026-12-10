@@ -86,6 +86,9 @@ def run():
     n=sum(v['ok'] for v in feeds.values()); dates={v['date'] for v in feeds.values() if v['ok']}; complete=n==len(CATS) and len(dates)==1
     finished=utcnow(); event=os.getenv('GITHUB_EVENT_NAME','local')
     runid=os.getenv('GITHUB_RUN_ID',''); record={'startedAt':started,'finishedAt':finished,'event':event,'runId':runid,'result':'ok' if complete else 'partial' if n else 'failed','feeds':feeds,'metadataErrors':metadata_errors,'latestDay':days[0] if days else None,'lastSuccessfulAt':finished if complete else previous.get('lastSuccessfulAt'),'lastScheduledAt':started if event=='schedule' else previous.get('lastScheduledAt'),'lastScheduledResult':('ok' if complete else 'partial' if n else 'failed') if event=='schedule' else previous.get('lastScheduledResult')}
+    record['lastManualAt']=finished if event=='workflow_dispatch' else previous.get('lastManualAt') or (previous.get('finishedAt') if previous.get('event')=='workflow_dispatch' else None)
+    record['lastManualRunId']=runid if event=='workflow_dispatch' else previous.get('lastManualRunId') or (previous.get('runId') if previous.get('event')=='workflow_dispatch' else None)
+    record['lastManualResult']=record['result'] if event=='workflow_dispatch' else previous.get('lastManualResult') or (previous.get('result') if previous.get('event')=='workflow_dispatch' else None)
     # Notify once for a fully retrieved issue. A partial issue stays available but does not suppress a later complete notification.
     complete_day=next(iter(dates)) if complete else None
     last_notice=previous.get('lastCompleteDay');record['lastCompleteDay']=max(filter(None,[last_notice,complete_day]),default=None)
