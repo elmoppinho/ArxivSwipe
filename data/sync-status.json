@@ -1,8 +1,8 @@
 {
-  "startedAt": "2026-12-22T22:22:08+00:00",
-  "finishedAt": "2026-12-22T22:22:21+00:00",
+  "startedAt": "2026-12-23T03:35:03+00:00",
+  "finishedAt": "2026-12-23T03:35:16+00:00",
   "event": "schedule",
-  "runId": "51185283546",
+  "runId": "51238949480",
   "result": "ok",
   "feeds": {
     "math.AP": {
@@ -28,8 +28,8 @@
   },
   "metadataErrors": 0,
   "latestDay": "2026-12-22",
-  "lastSuccessfulAt": "2026-12-22T22:22:21+00:00",
-  "lastScheduledAt": "2026-12-22T22:22:08+00:00",
+  "lastSuccessfulAt": "2026-12-23T03:35:16+00:00",
+  "lastScheduledAt": "2026-12-23T03:35:03+00:00",
   "lastScheduledResult": "ok",
   "lastManualAt": "2026-12-17T11:37:49+00:00",
   "lastManualRunId": "50043563022",
