@@ -1,38 +1,38 @@
 {
-  "startedAt": "2026-12-26T03:18:10+00:00",
-  "finishedAt": "2026-12-26T03:18:23+00:00",
+  "startedAt": "2026-12-26T11:53:53+00:00",
+  "finishedAt": "2026-12-26T11:54:06+00:00",
   "event": "schedule",
-  "runId": "51889338607",
+  "runId": "51943903044",
   "result": "ok",
   "feeds": {
     "math.AP": {
       "ok": true,
-      "date": "2026-12-25",
-      "count": 81
+      "date": "2026-12-26",
+      "count": 0
     },
     "math.FA": {
       "ok": true,
-      "date": "2026-12-25",
-      "count": 41
+      "date": "2026-12-26",
+      "count": 0
     },
     "math-ph": {
       "ok": true,
-      "date": "2026-12-25",
-      "count": 72
+      "date": "2026-12-26",
+      "count": 0
     },
     "math.SP": {
       "ok": true,
-      "date": "2026-12-25",
-      "count": 12
+      "date": "2026-12-26",
+      "count": 0
     }
   },
   "metadataErrors": 0,
-  "latestDay": "2026-12-25",
-  "lastSuccessfulAt": "2026-12-26T03:18:23+00:00",
-  "lastScheduledAt": "2026-12-26T03:18:10+00:00",
+  "latestDay": "2026-12-26",
+  "lastSuccessfulAt": "2026-12-26T11:54:06+00:00",
+  "lastScheduledAt": "2026-12-26T11:53:53+00:00",
   "lastScheduledResult": "ok",
   "lastManualAt": "2026-12-17T11:37:49+00:00",
   "lastManualRunId": "50043563022",
   "lastManualResult": "ok",
-  "lastCompleteDay": "2026-12-25"
+  "lastCompleteDay": "2026-12-26"
 }
