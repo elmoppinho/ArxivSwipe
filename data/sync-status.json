@@ -1,38 +1,38 @@
 {
-  "startedAt": "2026-12-28T03:11:38+00:00",
-  "finishedAt": "2026-12-28T03:11:51+00:00",
+  "startedAt": "2026-12-28T14:45:24+00:00",
+  "finishedAt": "2026-12-28T14:45:37+00:00",
   "event": "schedule",
-  "runId": "52214970884",
+  "runId": "52318312677",
   "result": "ok",
   "feeds": {
     "math.AP": {
       "ok": true,
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "count": 0
     },
     "math.FA": {
       "ok": true,
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "count": 0
     },
     "math-ph": {
       "ok": true,
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "count": 0
     },
     "math.SP": {
       "ok": true,
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "count": 0
     }
   },
   "metadataErrors": 0,
-  "latestDay": "2026-12-27",
-  "lastSuccessfulAt": "2026-12-28T03:11:51+00:00",
-  "lastScheduledAt": "2026-12-28T03:11:38+00:00",
+  "latestDay": "2026-12-28",
+  "lastSuccessfulAt": "2026-12-28T14:45:37+00:00",
+  "lastScheduledAt": "2026-12-28T14:45:24+00:00",
   "lastScheduledResult": "ok",
   "lastManualAt": "2026-12-17T11:37:49+00:00",
   "lastManualRunId": "50043563022",
   "lastManualResult": "ok",
-  "lastCompleteDay": "2026-12-27"
+  "lastCompleteDay": "2026-12-28"
 }
