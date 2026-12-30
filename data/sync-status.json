@@ -1,38 +1,38 @@
 {
-  "startedAt": "2026-12-30T03:41:28+00:00",
-  "finishedAt": "2026-12-30T03:41:41+00:00",
-  "event": "schedule",
-  "runId": "52672960292",
+  "startedAt": "2026-12-30T09:13:13+00:00",
+  "finishedAt": "2026-12-30T09:13:51+00:00",
+  "event": "workflow_dispatch",
+  "runId": "52718838010",
   "result": "ok",
   "feeds": {
     "math.AP": {
       "ok": true,
-      "date": "2026-12-29",
-      "count": 246
+      "date": "2026-12-30",
+      "count": 108
     },
     "math.FA": {
       "ok": true,
-      "date": "2026-12-29",
-      "count": 105
+      "date": "2026-12-30",
+      "count": 53
     },
     "math-ph": {
       "ok": true,
-      "date": "2026-12-29",
-      "count": 178
+      "date": "2026-12-30",
+      "count": 93
     },
     "math.SP": {
       "ok": true,
-      "date": "2026-12-29",
-      "count": 33
+      "date": "2026-12-30",
+      "count": 10
     }
   },
   "metadataErrors": 0,
-  "latestDay": "2026-12-29",
-  "lastSuccessfulAt": "2026-12-30T03:41:41+00:00",
+  "latestDay": "2026-12-30",
+  "lastSuccessfulAt": "2026-12-30T09:13:51+00:00",
   "lastScheduledAt": "2026-12-30T03:41:28+00:00",
   "lastScheduledResult": "ok",
-  "lastManualAt": "2026-12-17T11:37:49+00:00",
-  "lastManualRunId": "50043563022",
+  "lastManualAt": "2026-12-30T09:13:51+00:00",
+  "lastManualRunId": "52718838010",
   "lastManualResult": "ok",
-  "lastCompleteDay": "2026-12-29"
+  "lastCompleteDay": "2026-12-30"
 }
