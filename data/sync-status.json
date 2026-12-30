@@ -1,8 +1,8 @@
 {
-  "startedAt": "2026-12-30T09:13:13+00:00",
-  "finishedAt": "2026-12-30T09:13:51+00:00",
-  "event": "workflow_dispatch",
-  "runId": "52718838010",
+  "startedAt": "2026-12-30T13:05:15+00:00",
+  "finishedAt": "2026-12-30T13:05:28+00:00",
+  "event": "schedule",
+  "runId": "52755939863",
   "result": "ok",
   "feeds": {
     "math.AP": {
@@ -28,8 +28,8 @@
   },
   "metadataErrors": 0,
   "latestDay": "2026-12-30",
-  "lastSuccessfulAt": "2026-12-30T09:13:51+00:00",
-  "lastScheduledAt": "2026-12-30T03:41:28+00:00",
+  "lastSuccessfulAt": "2026-12-30T13:05:28+00:00",
+  "lastScheduledAt": "2026-12-30T13:05:15+00:00",
   "lastScheduledResult": "ok",
   "lastManualAt": "2026-12-30T09:13:51+00:00",
   "lastManualRunId": "52718838010",
