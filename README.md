@@ -1,3 +1,47 @@
+## 4.10.9 – Höhere arXiv-Versionen ausblenden
+
+- Setup → „Höhere Versionen (v2+) ausblenden“ blendet v2, v3 und weitere Revisionen beim Swipen aus, auch wenn sie in einer anderen Kategorie als Cross-Listing erscheinen.
+- Die neue Einstellung ist unabhängig vom bisherigen Schalter „Auch revidierte Artikel anzeigen“. Bei aktiviertem Versionsfilter werden eindeutig erkannte höhere Versionen auch dann ausgeblendet, wenn revidierte Artikel sonst zugelassen sind.
+- Die Einstellung ist standardmäßig ausgeschaltet und wird lokal sowie im Vollbackup gespeichert. Artikel, Matches, verworfene Artikel und das vollständige Tagesarchiv bleiben unverändert erhalten. Die offenen Artikel und Statusfarben der Datumswahl berücksichtigen den Filter. Beim Abschalten werden nicht entschiedene Artikel wieder sichtbar, soweit die übrigen Filter sie zulassen.
+- Versionsnummern werden aus der arXiv-ID, der Versionsangabe der RSS-Ausgabe oder einem passenden Artikellink ermittelt. Newsletter-Replacements ohne Nummer werden ebenfalls ausgefiltert. Bei älteren Datensätzen ohne Versionsinformation werden New/Cross-Listings nicht auf Verdacht ausgeblendet. Der nachträgliche Metadatenabruf darf nicht die jüngste Version als historische Announcement-Version übernehmen.
+- Keine Änderung am Speicher- oder Backupformat, keine neuen Berechtigungen oder Workflows.
+
+**Prüfungen:** Alle zehn Node-Testskripte sowie die fünf RSS-/Release-Tests bestanden. Der neue Test prüft unter anderem höhere Versionen in Cross-Listings, fehlende Versionsnummern, Filterwechsel, Entscheidungen, Datumsstatus und Newsletter-Import. Reales iPhone und Live-Deployment sind nicht verifiziert.
+
+## 4.10.8 – Farbige Datumsübersicht
+
+- Im Swipe-Bildschirm öffnet „Ausgaben ▾“ eine eigene, scrollbarere Datumswahl mit farbigen Statuszeilen. Die aktuelle Ausgabe ist zusätzlich umrandet.
+- **Gold:** noch offene Artikel in den in Setup gewählten Kategorien und mit der gewählten Revisions-Einstellung. Die Zahl der offenen Artikel steht direkt am Datum.
+- **Mintgrün:** sämtliche Artikel der Ausgabe haben eine Entscheidung (Match oder Verwerfen). Leere Ausgaben sind entsprechend gekennzeichnet.
+- **Grau:** keine offenen Artikel im aktuellen Kategorie-/Revisionsfilter, aber mindestens ein ausgefilterter Artikel ist ungesehen. „Nur Super Matches“ beeinflusst die Farbmarkierung nicht.
+- Das Tagesarchiv verwendet dieselben Statusfarben. Änderungen durch Swipe, Wiederherstellen, Verwerfen ganzer Tage, Filterwechsel und neue Announcements werden berücksichtigt.
+- Keine Änderung am Speicher- oder Backupformat, keine neuen Berechtigungen oder Workflows. Alle Reparaturen von 4.10.7 bleiben erhalten.
+
+**Prüfungen:** Node-Test zur Datumskennzeichnung (offen, fertig, ausgefiltert, leer; Super-Match-Filter, Wiederherstellung, geänderte Kategorien), Wiederaufnahme- und Speichermigrationstests und Service-Worker-Test bestanden. Die Browser-Testdatei für die Datumswahl ist angepasst; die Darstellung auf einem echten iPhone ist noch nicht live verifiziert.
+
+## 4.10.7 – iPhone-Navigation und Bedienbarkeit in allen Bereichen
+
+- Der Bildschirm hat einen eigenen scrollbaren Inhaltsbereich. Die untere Navigation liegt außerhalb davon in einer eigenen Zeile und soll beim vertikalen Scrollen, auch beim iOS-Rubberband-Effekt, unten bleiben. Horizontale Kartengesten sowie bewusstes Pinch-Zoom bleiben verfügbar.
+- Lokale Speicherung: Die Tagesausgaben werden je Datum gespeichert; persönliche Metadaten werden getrennt geschrieben. Ein Publikationsstatus oder eine neue Review-Anfrage schreibt nicht mehr das gesamte lokale arXiv-Archiv. Das IndexedDB-Verzeichnis, die PDF-Store-Namen und das portable Vollbackupformat bleiben erhalten.
+- Beim ersten Start nach dem Update wird der bisherige Datenbestand einmal atomar in das neue Format übernommen. Der ursprüngliche Zustand wird nicht gelöscht. Scheitert die Migration, bleibt das bisherige Format nutzbar und die App meldet dies. Nach erfolgter Migration nicht auf eine ältere Version zurückgehen, ohne den aktuellen Stand zuvor als Vollbackup zu sichern und gegebenenfalls zu importieren.
+- Lokale Änderungen erhalten Vorrang: Publikationsstatus, Einreichung und Historie, Corresponding Author, Reviews, Events, Teilnehmer/PDFs, Drittmittel und Einstellungen wurden auf kontrollierte kurze Schreibvorgänge mit Rücknahme bei Fehlern umgestellt. Status- und Journalformulare bleiben bei Speicherfehlern erhalten. PDF und zugehörige Metadaten werden gemeinsam atomar geschrieben.
+- Netzwerkabrufe laufen ohne globalen Schreibschutz. Der manuelle Publikationsabgleich zeigt seinen Status, übermalt keine gerade geöffneten Formulare und lässt sich nicht mehrfach parallel starten. Der PDF-Download erhält ein Zeitlimit; die lokale Importmöglichkeit bleibt.
+- Eine nach Inaktivität geschlossene IndexedDB-Verbindung wird neu geöffnet. Zeitüberschreitungen brechen blockierte Transaktionen ab; bei unklarem Speicherausgang wird ein Neustart verlangt, statt unkontrolliert erneut zu speichern.
+- Lange Listen (verworfene Artikel, Matches, Publikationen) werden abschnittsweise angezeigt. Die Suche erfasst weiterhin den gesamten Datenbestand; der Match-Export erfasst alle ausgewählten Artikel. MathJax rendert in kleinen Blöcken.
+- Alle bisherigen 4.10.6-Reparaturen bleiben enthalten. Keine Änderungen an GitHub-Workflow, Push, data/ oder Secrets.
+
+**Prüfungen:** Alle vorhandenen Node-Tests zur Newsletter-/JSON-/E-Mail-Verarbeitung, zu Forschungsdaten und Statistik, Service-Worker-Versionierung und zur Wiederaufnahme bestanden. Zusätzliche simulierte IndexedDB-Tests zur Migration, zum Fehlerfall, Metadaten-only-Speicherung, PDF-Transaktion, Backup/Wiederherstellung und Zeitlimit bestanden. RSS-Tests bestanden. HTML/CSS-Struktur des Scrollcontainers geprüft. Der reale Browser-Test war nicht ausführbar (Chromium-Binärdatei fehlt); iOS-Layout und Live-Deployment müssen noch auf dem iPhone geprüft werden.
+
+## 4.10.6 – Weiter swipen nach längerer Pause
+
+- Der Archivabgleich liest den Index und fehlende Ausgaben im Hintergrund. Die aktuellste Ausgabe wird zuerst, weitere Tage in Paketen von bis zu vier parallel geladen. Netzwerkwartezeiten blockieren nicht mehr die Swipe-Entscheidungen.
+- Nur das lokale Speichern benötigt kurzzeitig einen Schreibschutz. Während einer aktiven Wischgeste wartet der Hintergrundabgleich mit dem Speichern; die angezeigte Karte wird nicht ersetzt. Nach Rückkehr aus dem Hintergrund wird eine eventuell abgebrochene Geste zurückgesetzt.
+- Ist die gespeicherte Ausgabe leer oder abgearbeitet, wird beim App-Start bzw. automatischen Nachladen eine andere offene Ausgabe gewählt. Manuell gewählte Tage und bestehende Filter bleiben respektiert. Wenn weitere passende offene Tage verfügbar sind, erscheint „Nächste offene Ausgabe“.
+- Fehlende oder fehlerhafte Ausgaben lassen vorhandene Artikel und Entscheidungen unberührt. Der Status des Archivabgleichs steht auch auf dem Swipe-Bildschirm.
+- Keine Änderung am privaten IndexedDB-Schema, Backupformat, Push oder GitHub-Workflow. Kein Löschen der Homescreen-App, des Archivs oder der lokalen Daten.
+
+**Tests:** JavaScript-Syntax; simulierte verzögerte und fehlgeschlagene Archivantworten, Entscheidungen während Netzwerkwartezeit, Schutz aktiver Geste, nächste offene Ausgabe, Erhalt privater Review/Event-Daten und Rücknahme einer fehlgeschlagenen Speicherung; bestehende Tests für Newsletter, JSON-/E-Mail-Import, PDF-Backup, Service-Worker-Installation und RSS-Status. Der vollständige Chromium-Test konnte nicht gestartet werden (Browser-Binary fehlt). iPhone und Live-Deployment nicht verifiziert.
+
 ## 4.10.5 – Reparatur von App-Start und Synchronisierung
 
 - Versionsgebundener App-Shell-Cache, alter Cache bleibt erhalten; neue Shell wird nur nach vollständig geladenen Dateien aktiviert.

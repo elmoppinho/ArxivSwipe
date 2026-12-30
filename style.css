@@ -45,3 +45,39 @@ input[type=date],input[type=datetime-local]{min-inline-size:0}
 button,a{touch-action:manipulation}
 /* Nested title scroll areas must not hand horizontal card gestures to the browser. */
 .paper *{touch-action:pan-y pinch-zoom}
+
+
+/* 4.10.7: the viewport itself never scrolls. Only #appScroll scrolls.
+   The navigation sits in its own grid row, outside the elastic iOS scroller.
+   Keep intentional pinch zoom and native scrolling in the content/dialogs. */
+html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#appScroll{min-height:0;min-width:0;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+#appScroll>main{padding-bottom:22px}
+header,main{width:100%;margin-inline:auto}
+nav#nav{position:relative;inset:auto;z-index:5;width:100%;margin:0 auto;align-self:end;flex:none;touch-action:manipulation;overscroll-behavior:none;background:#171923}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+dialog{overscroll-behavior:contain}
+button[aria-busy="true"]{opacity:.7;cursor:progress}
+
+
+/* 4.10.8: a native select ignores option colours on iOS, so use an in-app
+   date picker with semantic colours and visible text/status for every day. */
+.issue-open{--issue-color:var(--gold);--issue-background:#332b20;--issue-border:#78603a}
+.issue-done{--issue-color:var(--mint);--issue-background:#20332e;--issue-border:#385c50}
+.issue-filtered{--issue-color:var(--muted);--issue-background:#20222c;--issue-border:#3b3e4c}
+.date-picker-trigger{display:grid;gap:3px;white-space:nowrap;min-width:100px;padding:8px 12px;border:1px solid var(--issue-border,var(--line));background:var(--issue-background,var(--panel));text-align:left;font-size:13px;font-weight:650}
+.date-picker-trigger small{color:var(--issue-color,var(--muted));font-size:11px;font-weight:600}
+.date-picker-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);position:sticky;top:0;padding:4px 0 8px;z-index:3}
+.date-picker-toolbar h2{margin:0;font-size:21px}
+.date-picker-toolbar button{min-width:44px;font-size:21px;padding:8px}
+.issue-date-list{display:grid;gap:7px;margin:12px 0}
+.issue-date-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--issue-background);border:1px solid var(--issue-border);border-left:4px solid var(--issue-color);border-radius:11px;padding:12px 10px;min-height:54px}
+.issue-date-row.issue-selected{outline:2px solid var(--text);outline-offset:-2px}
+.issue-symbol{color:var(--issue-color);font-size:15px;flex:none;width:17px;text-align:center}
+.issue-date-value{color:var(--text);font-size:15px;font-weight:650;flex:1;min-width:0}
+.issue-date-value small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.issue-date-status{color:var(--issue-color);font-size:12px;font-weight:650;max-width:42%;text-align:right}
+.issue-open .issue-date-value{color:var(--gold)}
+.archive-day .archive-date-title{color:var(--issue-color,var(--text))}
+.archive-issue-status{display:inline-block;font-size:11px;font-weight:650;margin-left:6px;color:var(--issue-color,var(--muted))}

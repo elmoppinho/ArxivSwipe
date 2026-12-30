@@ -16,18 +16,31 @@ def field(node,name):
         if child.tag.split('}')[-1]==name: return child.text or ''
     return ''
 def day(s): return email.utils.parsedate_to_datetime(s).date().isoformat()
+def announced_version(aid, link, description):
+    base=re.sub(r'v\d+$','',aid,flags=re.I)
+    explicit=re.search(r'v([1-9]\d*)$',aid,re.I)
+    if explicit:return int(explicit.group(1))
+    # Only parse same-paper references from RSS, not version mentions in the abstract.
+    path=urllib.parse.urlsplit(link).path
+    m=re.fullmatch(r'/abs/'+re.escape(base)+r'v([1-9]\d*)',path,re.I)
+    if m:return int(m.group(1))
+    prefix=re.split(r'\bAbstract:\s*',description,maxsplit=1,flags=re.I)[0]
+    m=re.search(r'\barXiv:\s*'+re.escape(base)+r'v([1-9]\d*)\b',prefix,re.I)
+    return int(m.group(1)) if m else None
+
 def parse_rss(xml,cat):
     channel=ET.fromstring(xml).find('channel'); assert channel is not None, 'No RSS channel'
     date=day(field(channel,'pubDate')); result=[]
     for item in channel.findall('item'):
         desc=field(item,'description'); guid=field(item,'guid'); link=field(item,'link'); aid=guid.split('arXiv.org:')[-1] if 'arXiv.org:' in guid else link.split('/abs/')[-1];
         if not re.fullmatch(r'(?:\d{4}\.\d{4,5}|[a-zA-Z.\-]+/\d{7})(?:v\d+)?',aid): raise ValueError(f'Unexpected arXiv identifier {aid!r}')
-        typ=field(item,'announce_type') or 'new'; abstract=re.split(r'\bAbstract:\s*',desc,maxsplit=1)[-1]; cats=[clean(n.text) for n in item.findall('category') if n.text]
-        result.append((day(field(item,'pubDate')) if field(item,'pubDate') else date,{'id':aid,'title':clean(field(item,'title')),'authors':[clean(n) for n in field(item,'creator').split(',') if clean(n)],'abstract':clean(abstract),'comments':clean(field(item,'comment') or field(item,'comments')),'metadataComplete':False,'categories':cats or [cat],'feeds':[cat],'type':typ,'link':'https://arxiv.org/abs/'+aid,'pdf':'https://arxiv.org/pdf/'+aid}))
+        version=announced_version(aid,link,desc); typ=field(item,'announce_type') or 'new'; abstract=re.split(r'\bAbstract:\s*',desc,maxsplit=1)[-1]; cats=[clean(n.text) for n in item.findall('category') if n.text]
+        result.append((day(field(item,'pubDate')) if field(item,'pubDate') else date,{'id':aid,**({'announcedVersion':version} if version is not None else {}),'title':clean(field(item,'title')),'authors':[clean(n) for n in field(item,'creator').split(',') if clean(n)],'abstract':clean(abstract),'comments':clean(field(item,'comment') or field(item,'comments')),'metadataComplete':False,'categories':cats or [cat],'feeds':[cat],'type':typ,'link':'https://arxiv.org/abs/'+aid,'pdf':'https://arxiv.org/pdf/'+aid}))
     return date,result
 
 def merge(a,b):
     r={**a,**b}; r['feeds']=sorted(set(a.get('feeds',[])+b.get('feeds',[])));r['categories']=list(dict.fromkeys(a.get('categories',[])+b.get('categories',[])));r['type']=min([a.get('type','new'),b.get('type','new')],key=lambda t:{'new':0,'cross':1,'replace':2,'replace-cross':3}.get(t,4))
+    if a.get('announcedVersion') is not None:r['announcedVersion']=a['announcedVersion']
     if a.get('metadataComplete') and not b.get('metadataComplete'):
         for k in ('authors','comments','metadataComplete'):r[k]=a[k]
     return r
