@@ -1,3 +1,14 @@
+## arXiv Swipe 4.10.10 – Bedienung von Abstract und Datumswahl
+
+Der Schließen-Knopf bleibt beim Lesen unten sichtbar. Bei verworfenen
+Artikeln führt er zurück zur Liste. Die Datumswahl zeigt größere Zeilen.
+Bei kurzen Schreibvorgängen wartet die Auswahl bis zu 3,5 Sekunden.
+Der letzte Tipp zählt. Schließen bricht eine wartende Auswahl ab.
+Neue Ausgaben erscheinen beim nächsten Öffnen der Liste.
+
+Die Logik wurde mit simulierten Eingaben getestet. Das Verhalten in
+iOS Safari und auf dem Homescreen ist noch nicht praktisch geprüft.
+
 ## 4.10.9 – Höhere arXiv-Versionen ausblenden
 
 - Setup → „Höhere Versionen (v2+) ausblenden“ blendet v2, v3 und weitere Revisionen beim Swipen aus, auch wenn sie in einer anderen Kategorie als Cross-Listing erscheinen.

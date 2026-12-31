@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION='4.10.9';
+const APP_VERSION='4.10.10';
 const $=s=>document.querySelector(s), main=$('#main'), modal=$('#modal'), mb=$('#modalbody');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -205,16 +205,29 @@ function issueDateRow(d){
  const p=issueProgress(d),selected=d===date;
  return `<button type="button" data-pick-date="${esc(d)}" class="issue-date-row issue-${p.kind}${selected?' issue-selected':''}" ${selected?'aria-current="date"':''}><span class="issue-symbol" aria-hidden="true">${p.kind==='open'?'●':p.kind==='done'?'✓':'–'}</span><span class="issue-date-value">${esc(fmt(d))}${selected?'<small>Aktuell ausgewählt</small>':''}</span><span class="issue-date-status">${esc(p.label)}</span></button>`;
 }
-function activateDateRows(root){root.querySelectorAll('[data-pick-date]').forEach(b=>b.onclick=()=>{if(selectSwipeDay(b.dataset.pickDate))modal.close()})}
 function openDatePicker(){
- show(`<div class="date-picker-toolbar"><h2>Ausgabe auswählen</h2><button id="datePickerClose" class="secondary" aria-label="Datumswahl schließen">×</button></div><p class="tiny muted">Offene Artikel nach deinen Kategorie- und Versionsfiltern. Der Super-Match-Filter ändert diese Anzeige nicht.</p><div id="datePickerList" class="issue-date-list">${dates().map(issueDateRow).join('')||'<p class="muted">Noch keine Ausgaben geladen.</p>'}</div>`);
- $('#datePickerClose').onclick=()=>modal.close();const list=$('#datePickerList');list.dataset.rendered=dates().map(issueDateRow).join('');activateDateRows(list);
+ const rows=dates().map(issueDateRow).join('');
+ show(`<div class="date-picker-toolbar"><h2>Ausgabe auswählen</h2><button id="datePickerClose" type="button" class="secondary" aria-label="Datumswahl schließen">×</button></div><p id="dateHint" class="tiny muted" role="status">Offene Artikel nach Kategorie- und Versionsfilter.</p><div id="datePickerList" class="issue-date-list">${rows||'<p class="muted">Noch keine Ausgaben geladen.</p>'}</div>`);
+ const list=$('#datePickerList'),hint=$('#dateHint'),epoch=modalEpoch,origin=state;
+ $('#datePickerClose').onclick=modalBack;
+ let request=0;
+ list.onclick=async event=>{
+  const row=event.target.closest('[data-pick-date]');if(!row)return;
+  const d=row.dataset.pickDate,token=++request,until=Date.now()+3500;
+  list.querySelector('.choosing')?.classList.remove('choosing');row.classList.add('choosing');
+  if(busy||backupBusy||userWritePending)hint.textContent='Wähle '+fmt(d)+' nach dem Speichern …';
+  while((busy||backupBusy||userWritePending)&&Date.now()<until){
+   await new Promise(resolve=>setTimeout(resolve,35));
+   if(token!==request||epoch!==modalEpoch||!modal.open)return;
+  }
+  if(origin===state&&!storageUncertain&&selectSwipeDay(d)){modal.close();return}
+  row.classList.remove('choosing');hint.textContent='Auswahl momentan nicht möglich. Bitte erneut versuchen.';
+ };
 }
+// Keep the open list stable under the finger. Rebuild on the next opening.
 function updateDatePicker(){
- const list=$('#datePickerList');if(!list||!modal.open)return;
- // Keep the list and scroll position stable if background sync changes a count.
- const rows=dates().map(issueDateRow).join('');if(rows===list.dataset.rendered)return;
- const top=modal.scrollTop;list.innerHTML=rows;list.dataset.rendered=rows;activateDateRows(list);modal.scrollTop=top;
+ const list=$('#datePickerList');
+ if(modal.open&&list&&!list.querySelector('.choosing'))$('#dateHint').textContent='Archiv aktualisiert. Neue Ausgaben siehst du beim nächsten Öffnen.';
 }
 function updateDateTrigger(){
  const b=$('#day');if(!b)return;
@@ -282,7 +295,10 @@ async function share(rows){let text=exportText(rows);try{if(navigator.share){awa
 function savedView(){let all=savedRows(),rows=all.slice(0,savedLimit);main.innerHTML=`<h2>Matches <span class="accent">${all.length}</span></h2><button id="savedRejected" class="secondary full">Verworfene Artikel (${rejectedCountTotal()}) ›</button><select id="savedDay"><option value="all">Alle Tage</option>${dates().map(d=>`<option ${d===savedDate?'selected':''} value="${d}">${fmt(d)}</option>`).join('')}</select><div class="row" style="margin-top:12px"><button id="share" class="primary">Teilen / Telegram</button><button id="txt">↓ TXT</button><button id="copy">Kopieren</button></div><p class="muted tiny">Links zu den Artikeln, Titel und Autoren · ohne automatische Veröffentlichung.</p><div class="panel">${rows.map(({p,d},i)=>`<div class="listitem"><div>${chips(p)}<h3 class="tex-render math-title">${escTex(p.title)}</h3><div class="authors">${authors(p)}</div><p class="muted">${d}</p></div><div class="paper-list-actions"><button data-detail="${i}">Details</button><button data-share-paper="${i}" aria-label="Artikel teilen">Teilen ↗</button><button data-remove="${i}">×</button></div></div>`).join('')||'<p class="muted">Noch keine Matches.</p>'}</div>${all.length>rows.length?'<button id="savedMore" class="secondary full">Weitere anzeigen ('+(all.length-rows.length)+')</button>':''}`;if($('#savedMore'))$('#savedMore').onclick=()=>{savedLimit+=60;render()};$('#savedRejected').onclick=()=>{resetRejectedView();rejectedView()};$('#savedDay').onchange=e=>{savedDate=e.target.value;savedLimit=60;render()};bindPaperShares(main,rows.map(r=>r.p));$('#share').onclick=()=>share(all);$('#txt').onclick=()=>download(`arxiv-${savedDate==='all'?today():savedDate}.txt`,exportText(all));$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText(all));toast('Kopiert')}catch{toast('Bitte TXT verwenden')}};main.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{let r=rows[+b.dataset.detail];paperDetails(r.p,r.d)});main.querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{let r=rows[+b.dataset.remove];if(await clearDecision(r.d,r.p,b))render()})}
 let modalNavigation=null,modalEpoch=0,eventsDirty=false;
 function modalBack(){if(modalNavigation==='rejected-detail'){rejectedView({restoreScroll:true});return}modal.close()}
-function show(html,{navigation=null}={}){modalEpoch++;if(pdfURL){URL.revokeObjectURL(pdfURL);pdfURL=null}modalNavigation=navigation;modal.classList.toggle('rejected-navigation',!!navigation);$('#close').textContent=navigation==='rejected-detail'?'‹ Zurück zu verworfenen Artikeln':navigation==='rejected-list'?'‹ Zurück zum Menü':'Schließen';mb.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}$('#close').onclick=modalBack;
+function show(html,{navigation=null}={}){modalEpoch++;if(pdfURL){URL.revokeObjectURL(pdfURL);pdfURL=null}modalNavigation=navigation;modal.classList.toggle('rejected-navigation',!!navigation);$('#close').textContent=navigation==='rejected-detail'?'‹ Zurück zu verworfenen Artikeln':navigation==='rejected-list'?'‹ Zurück zum Menü':'Schließen';mb.innerHTML=html;
+ modal.classList.toggle('paper-dialog',!!mb.querySelector('#sharePaperDetail'));
+ modal.classList.toggle('dates-dialog',!!mb.querySelector('#datePickerList'));
+ if(!modal.open)modal.showModal();modal.scrollTop=0;mb.scrollTop=0}$('#close').onclick=modalBack;
 modal.addEventListener('cancel',e=>{if(modalNavigation==='rejected-detail'){e.preventDefault();modalBack()}});
 modal.addEventListener('close',()=>{if(modal.open)return;modalEpoch++;modalNavigation=null;modal.classList.remove('rejected-navigation');$('#close').textContent='Schließen';if(pdfURL){URL.revokeObjectURL(pdfURL);pdfURL=null}});
 function safeLink(u){try{let x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:'#'}catch{return '#'}}

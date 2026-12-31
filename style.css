@@ -81,3 +81,21 @@ button[aria-busy="true"]{opacity:.7;cursor:progress}
 .issue-open .issue-date-value{color:var(--gold)}
 .archive-day .archive-date-title{color:var(--issue-color,var(--text))}
 .archive-issue-status{display:inline-block;font-size:11px;font-weight:650;margin-left:6px;color:var(--issue-color,var(--muted))}
+
+/* Keep controls outside the scrolling content, including during PDF loading. */
+#modal[open]:is(.paper-dialog,.dates-dialog){display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:88dvh}
+#modal:is(.paper-dialog,.dates-dialog) #modalbody{min-height:0;padding:16px 16px 4px;overflow-wrap:anywhere}
+#modal.paper-dialog #modalbody,#datePickerList{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+#modal.dates-dialog #modalbody{display:flex;flex-direction:column;overflow:hidden}
+#modal.dates-dialog .date-picker-toolbar{position:static;flex:none;background:transparent}
+#dateHint{margin:4px 0 8px;min-height:2.7em;flex:none}
+#datePickerList{display:flex;flex-direction:column;min-height:0;margin:0;padding:3px 2px 8px;gap:8px}
+#datePickerList button{flex:none;min-height:60px;touch-action:manipulation}
+#modal:is(.paper-dialog,.dates-dialog) #close{flex:none;margin:10px 14px 14px;width:calc(100% - 28px);min-height:54px;font-size:16px;border:1px solid #596077;background:#30374b;color:var(--text);touch-action:manipulation}
+#day,#datePickerClose{min-width:50px;min-height:50px}
+#day{min-width:112px}
+#day *,#datePickerList button *{pointer-events:none}
+#datePickerList button:is(:active,.choosing),#modal #close:active,#datePickerClose:active,#day:active{outline:2px solid var(--mint);outline-offset:-2px;background:#324851}
+#modal[open]:is(.paper-dialog,.dates-dialog){height:88dvh}
+#modal:is(.paper-dialog,.dates-dialog) #modalbody,#datePickerList{flex:1 1 0}
+#modal.dates-dialog #dateHint{height:2.8em;line-height:1.35}
