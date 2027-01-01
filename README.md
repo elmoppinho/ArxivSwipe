@@ -1,3 +1,35 @@
+## arXiv Swipe 4.10.11 – Signalwörter und Koautorennetzwerk
+
+Signalwörter zählen unabhängig von Groß- und Kleinschreibung einmal.
+Das gilt auch für die Zusatzpunkte der Super Matches.
+
+Setup → Koautorennetzwerk ansehen / exportieren
+Suche nach Namen, vermittelnden Personen oder arXiv-IDs. Unter Schreibweisen
+findest du die gespeicherten Namen und die erzeugten Initialen. Ein ? zeigt
+eine unsichere Zuordnung. Gleichnamige Menschen können verwechselt werden.
+
+Das Netzwerk kombiniert die Publikationsliste, die bisherige Netzwerkdatei,
+eigene Listen und das lokal geladene Archiv. Bei bis zu 30 Autoren pro
+Artikel werden gemeinsame Arbeiten mit Marcus Waurick und Arbeiten mit
+vollständig ausgeschriebenen direkten Koautoren ausgewertet. Für die
+indirekte Ebene werden nur direkte Kontakte als Ausgangspunkt verwendet.
+Pro Person werden bis zu acht Quellen angezeigt. Die Liste ist unvollständig.
+
+Beispiele aus öffentlichen Autorenlisten
+https://arxiv.org/abs/1909.07662
+https://arxiv.org/abs/2409.07084
+https://arxiv.org/abs/1511.06697
+https://arxiv.org/abs/1210.0667
+
+Setup → Namensliste oder BibTeX importieren
+Eine kopierte Koautorenliste (z. B. aus zbMATH) mit einem Namen pro Zeile
+oder BibTeX mit author-Feldern einfügen. Für eigene Koautoren das Feld
+darüber frei lassen. Bei einer Liste eines direkten Koautors dessen
+Namen eintragen. Vorschau prüfen, in die Liste übernehmen und Speichern.
+Es werden nur die Namen übernommen. Für importierte Listen wird keine
+Verbindung zur Bezugsperson gespeichert. Kein automatischer zbMATH-Abruf.
+Der bisherige optionale OpenAlex-Workflow bleibt nutzbar.
+
 ## arXiv Swipe 4.10.10 – Bedienung von Abstract und Datumswahl
 
 Der Schließen-Knopf bleibt beim Lesen unten sichtbar. Bei verworfenen
