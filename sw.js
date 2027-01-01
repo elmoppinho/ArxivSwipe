@@ -1,5 +1,5 @@
 // Versioned shell, with legacy caches retained for clients opened during an upgrade.
-const VERSION='4.10.11',CACHE='arxiv-swipe-v'+VERSION;
+const VERSION='4.10.12',CACHE='arxiv-swipe-v'+VERSION;
 const ASSETS=['style.css','app.js','research.js','statistics.js','review-mail.js','math-config.js','vendor/tex-svg-full.js'];
 const STATIC=['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 const scope=self.registration.scope;

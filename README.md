@@ -1,3 +1,40 @@
+## ArxivSwipe 4.10.12 – zbMATH Open
+
+1. Bestehende Homescreen-App beibehalten und unter Setup ein Vollbackup erstellen.
+2. Inhalt von UPLOAD_IN_REPOSITORY ins bestehende Repository hochladen.
+   https://github.com/elmoppinho/ArxivSwipe/upload/main
+   Ab 4.10.11 werden app.js, index.html, sw.js und package.json ersetzt.
+   Neu sind data/zbnetwork.json und scripts/zbnetwork.py.
+   Die vorhandenen Daten im Ordner data behalten. Nur die neue Datei ergänzen.
+   Bei älteren Versionen das Direktupdate verwenden. Keine Secrets ändern.
+3. Daily arXiv digest → Run workflow → main. Deployment abwarten.
+   https://github.com/elmoppinho/ArxivSwipe/actions/workflows/digest.yml
+4. Online öffnen und Archiv synchronisieren. Unter Setup → Koautorennetzwerk
+   sollte zbMATH Open mit dem Datenstand erscheinen. Bei Bedarf Setup →
+   App-Version neu laden. Änderungen an bestehenden Daten sind nicht nötig.
+
+Optionaler monatlicher Abgleich
+Auf GitHub über Add file → Create new file die Datei
+.github/workflows/zbmath.yml anlegen. Den Inhalt von
+WORKFLOWS_MANUELL/zbmath.yml.txt einfügen und speichern.
+Der Workflow läuft am zweiten Tag jedes Monats um 01:17 UTC oder manuell.
+Er aktualisiert data/zbnetwork.json. Das nächste erfolgreiche Deployment
+des Daily arXiv digest veröffentlicht den Stand. Kein API-Key erforderlich.
+Die vorhandenen Workflows können unverändert bleiben.
+
+Datenquelle und Grenzen
+zbMATH Open, FIZ Karlsruhe · https://api.zbmath.org/
+Bearbeitete Autorendaten unter CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+API-Bedingungen vor dem eigenen Abruf beachten
+https://api.zbmath.org/v1/static/terms-and-conditions.html
+Am 01.01.2027 ergaben sich aus 93 Treffern 91 Arbeiten mit eigener
+Autorenschaft, zwei reine Herausgeberschaften wurden ausgeschlossen.
+Nur Autoreneinträge mit genau einem Code bilden Verbindungen.
+52 direkte und 1156 indirekte Codes. Jede Verbindung enthält einen
+gemeinsamen Publikationsnachweis. Ein Code ist keine Garantie für eine
+fehlerfreie Personenzuordnung. Bei arXiv wird weiter über Namen abgeglichen.
+Lokale Einträge ergänzen die Liste, daher können die Gesamtzahlen abweichen.
+
 ## arXiv Swipe 4.10.11 – Signalwörter und Koautorennetzwerk
 
 Signalwörter zählen unabhängig von Groß- und Kleinschreibung einmal.

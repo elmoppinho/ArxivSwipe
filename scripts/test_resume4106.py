@@ -35,7 +35,7 @@ async def main():
   # then reload with multiple newly published days held back by the test.
   await page.add_init_script('Object.defineProperty(navigator,"onLine",{get:()=>!window.testOffline}); window.testOffline=true')
   await page.goto(ORIGIN+'/');await page.wait_for_function('initialized')
-  assert await page.evaluate('APP_VERSION')=='4.10.9'
+  assert await page.evaluate('APP_VERSION')=='4.10.12'
   await page.evaluate('''() => {let x=document.createElement("div");x.id="layoutTest";x.style.height="1500px";document.getElementById("main").append(x)}''')
   before=await page.locator('#nav').bounding_box()
   await page.evaluate('document.getElementById("appScroll").scrollTop=500')

@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION='4.10.11';
+const APP_VERSION='4.10.12';
 const $=s=>document.querySelector(s), main=$('#main'), modal=$('#modal'), mb=$('#modalbody');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -164,8 +164,18 @@ const escTex=x=>esc(displayTex(x));
 function cleanName(value){return decodeTextLetters(value).replace(/[{}]/g,'').replace(/\s*\((?:eds?\.?|editors?)\)\s*$/i,'').replace(/\s+/g,' ').trim()}
 const escName=x=>esc(cleanName(x));
 function nameFold(value){return cleanName(value).toLowerCase().replace(/ß/g,'ss').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ø/g,'o').replace(/ł/g,'l').replace(/ı/g,'i').replace(/ð/g,'d').replace(/þ/g,'th').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
-function surnameKeys(value){const n=cleanName(value).toLowerCase();const german=n.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue');const plain=nameFold(n).replace(/ /g,'');const alt=nameFold(german).replace(/ /g,'');const keys=new Set([plain,alt]);for(const k of [...keys]){keys.add(k.replace(/([aou])e/g,'$1'));if(k==='kalauch'||k==='kaulauch'){keys.add('kalauch');keys.add('kaulauch')}if(k==='arora'||k==='ahora'){keys.add('arora');keys.add('ahora')}}return [...keys].filter(Boolean)}
-function nameParts(value){const name=cleanName(value);let given='',surname='';if(name.includes(',')){const [last,...rest]=name.split(',');surname=last.trim();given=rest.join(' ').trim()}else{let words=name.split(/\s+/).filter(Boolean);if(words.length>1&&/^(?:Jr\.?|Sr\.?|II|III|IV)$/i.test(words.at(-1)))words.pop();let i=words.length-1;while(i>0&&/^(?:van|von|de|del|della|der|den|ter|ten|di|da|dos|du|la|le|el|al)$/i.test(words[i-1]))i--;surname=words.slice(Math.max(0,i)).join(' ');given=words.slice(0,Math.max(0,i)).join(' ')}const g=nameFold(given);const initials=g.split(' ').filter(Boolean).map(x=>x[0]);const keys=[...new Set([...surnameKeys(surname),...surnameKeys(surname.split(/\s+/).at(-1)||'')])];return {name,keys,initial:initials[0]||'',initials,given:g,surname}}
+const parsedSurnames=new Map();
+function surnameKeys(value){
+ if(parsedSurnames.has(value))return parsedSurnames.get(value);
+ const keys=parseSurname(value);if(parsedSurnames.size>=12000)parsedSurnames.clear();parsedSurnames.set(value,keys);return keys
+}
+function parseSurname(value){const n=cleanName(value).toLowerCase();const german=n.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue');const plain=nameFold(n).replace(/ /g,'');const alt=nameFold(german).replace(/ /g,'');const keys=new Set([plain,alt]);for(const k of [...keys]){keys.add(k.replace(/([aou])e/g,'$1'));if(k==='kalauch'||k==='kaulauch'){keys.add('kalauch');keys.add('kaulauch')}if(k==='arora'||k==='ahora'){keys.add('arora');keys.add('ahora')}}return [...keys].filter(Boolean)}
+const parsedPeople=new Map();
+function nameParts(value){
+ if(parsedPeople.has(value))return parsedPeople.get(value);
+ const parts=parsePerson(value);if(parsedPeople.size>=12000)parsedPeople.clear();parsedPeople.set(value,parts);return parts
+}
+function parsePerson(value){const name=cleanName(value);let given='',surname='';if(name.includes(',')){const [last,...rest]=name.split(',');surname=last.trim();given=rest.join(' ').trim()}else{let words=name.split(/\s+/).filter(Boolean);if(words.length>1&&/^(?:Jr\.?|Sr\.?|II|III|IV)$/i.test(words.at(-1)))words.pop();let i=words.length-1;while(i>0&&/^(?:van|von|de|del|della|der|den|ter|ten|di|da|dos|du|la|le|el|al)$/i.test(words[i-1]))i--;surname=words.slice(Math.max(0,i)).join(' ');given=words.slice(0,Math.max(0,i)).join(' ')}const g=nameFold(given);const initials=g.split(' ').filter(Boolean).map(x=>x[0]);const keys=[...new Set([...surnameKeys(surname),...surnameKeys(surname.split(/\s+/).at(-1)||'')])];return {name,keys,initial:initials[0]||'',initials,given:g,surname}}
 function bibliographyNames(value){return (Array.isArray(value)?value:String(value??'').replace(/,?\s+(?:and|und|&)\s+/gi,',').split(/[,;\n]+/)).map(cleanName).filter(Boolean)}
 const BIBLIOGRAPHY_COAUTHORS=["Heinrich Kuettler", "Rainer Picard", "Sascha Trostorff", "Yi-Sheng Lim", "Timo Sprekeler", "Andreas Buchinger", "Nathanael Skrepek", "Marianna Porfido", "Bernhard Aigner", "Jacson Simsen", "Krešimir Burazin", "Ivana Crnjac", "Marko Erceg", "Maja Jolić", "Shane Cooper", "Imane Essadeq", "Sahiba Arora", "Felix Schwenninger", "Ingrid Vukusic", "Sebastian Franz", "Marco Erceg", "Johanna Frohberg", "S. Trostorff", "Tomáš Dohnal", "Mathias Ionescu-Tira", "R. Picard", "B. Watson", "K. Diethelm", "K. Kitzing", "S. Siegmund", "D. Pauly", "S. Nicaise", "S. Neukamm", "M. Varga", "S.-A. Wegner", "S. Cooper", "A.F.M. ter Elst", "G. Gorden", "S. Franz", "K. Cherednichenko", "K. Höhne", "B. Garay", "A. Süß", "S. Mukhopadyay", "A. J. Mulholland", "P. Getto", "S. Seidler", "C. Seifert", "C. Schubert", "J. Voigt", "A. Kalauch", "M. Wehowski", "S. Pannier", "W. Graf", "M. Kaliske", "Dirk Pauly", "Christian Seifert", "H. Zwart", "D. McGhee", "Fritz Gesztesy", "Des McGhee", "Felix L. Schwenninger", "Anke Kalauch"];
 // Bibliographically confirmed expansions; do not invent full names from initials.
@@ -236,12 +246,34 @@ function archiveEdges(issue,direct){
  }
  issueEdges.set(issue,{direct,edges});return edges
 }
+function validZb(z){
+ return z?.owner==='waurick.marcus'&&typeof z.date==='string'&&[z.direct,z.second].every(g=>Array.isArray(g)&&g.every(r=>typeof r?.code==='string'&&Array.isArray(r.names)&&r.names.every(x=>typeof x==='string')&&r.via&&typeof r.via==='object'))
+}
+function zbInputs(z){
+ const out=[[],[]];if(!validZb(z))return out;
+ const direct=new Map(z.direct.map(r=>[r.code,personName(r.names[0]||r.code)]));
+ for(const [i,group] of [z.direct,z.second].entries())for(const r of group){
+  const via=Object.keys(r.via).map(k=>direct.get(k)).filter(Boolean);
+  out[i].push([r.names,i+1,'zbMATH · '+r.code+(via.length?' · über '+via.join(', '):''),r])
+ }
+ return out
+}
+function zbInfo(){
+ const z=network.zb;
+ return validZb(z)?'<p class="tiny muted">zbMATH Open · '+esc(z.date)+' · '+z.direct.length+' direkte und '+z.second.length+' indirekte IDs. Ergänzt durch lokale Quellen. <a href="https://zbmath.org/authors/waurick.marcus" target="_blank" rel="noopener">Profil</a> · FIZ Karlsruhe · Bearbeitung unter <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>':'<p class="tiny muted">zbMATH-Daten noch nicht geladen. Archiv synchronisieren.</p>'
+}
+function zbEvidence(row){
+ if(!row.zb)return '';
+ const id=Object.values(row.zb.via)[0];
+ return '<p class="tiny"><a target="_blank" rel="noopener" href="https://zbmath.org/authors/'+encodeURIComponent(row.zb.code)+'">Profil ↗</a>'+(Number.isSafeInteger(id)?' · <a target="_blank" rel="noopener" href="https://zbmath.org/'+id+'">Gemeinsame Arbeit ↗</a>':'')+'</p>'
+}
 let networkMemo=null,anchorMemo=null;
 function coauthorIndex(){
  const deps=[network,state.publications,state.extraDirect,state.extraSecond],issues=Object.values(state.days||{});
  if(networkMemo&&deps.every((x,i)=>x===networkMemo.deps[i])&&issues.length===networkMemo.issues.length&&issues.every((x,i)=>x===networkMemo.issues[i]))return networkMemo;
  const map=new Map(),groups=[[],[]];
- const inputs=[[VERIFIED_COAUTHOR_NAMES,1,'Bibliografisch bestätigt'],[BIBLIOGRAPHY_COAUTHORS,1,'Publikationsliste'],[(state.publications?.entries||[]).flatMap(p=>bibliographyNames(p.authors)),1,'Lokale Publikationsliste'],[network.direct,1,'Netzwerkdatei'],[state.extraDirect,1,'Eigene Liste'],
+ const [zd,zs]=zbInputs(network.zb),byCode=new Map();
+ const inputs=[...zd,[VERIFIED_COAUTHOR_NAMES,1,'Bibliografisch bestätigt'],[BIBLIOGRAPHY_COAUTHORS,1,'Publikationsliste'],[(state.publications?.entries||[]).flatMap(p=>bibliographyNames(p.authors)),1,'Lokale Publikationsliste'],[network.direct,1,'Netzwerkdatei'],[state.extraDirect,1,'Eigene Liste'],
  [['Kai Diethelm','Konrad Kitzing','Rainer Picard','Stefan Siegmund','Sascha Trostorff'],1,'arXiv 1909.07662'],
  [['Andreas Buchinger','Sebastian Franz','Nathanael Skrepek'],1,'arXiv 2409.07084']];
  for(const issue of issues){
@@ -258,22 +290,24 @@ function coauthorIndex(){
  const direct=new Set(inputs.flatMap(([names])=>(names||[]).map(personName).filter(x=>nameParts(x).given.split(' ')[0].length>1).map(nameFold)));
  direct.delete('marcus waurick');
  if(!anchorMemo||direct.size!==anchorMemo.size||[...direct].some(k=>!anchorMemo.has(k)))anchorMemo=direct;
+ for(const entry of zs)inputs.push(entry);
  inputs.push([['Sebastian Bauer','Michael Schomburg'],2,'über Dirk Pauly · arXiv 1511.06697'],[['Marius Mitrea','Roger Nichols'],2,'über Fritz Gesztesy · arXiv 1210.0667'],[network.second,2,'Netzwerkdatei'],[state.extraSecond,2,'Eigene Liste']);
  for(const issue of issues)for(const edge of archiveEdges(issue,anchorMemo))inputs.push(edge);
- for(const [names,level,source] of inputs)for(const value of names||[]){const n=nameParts(personName(value));if(!n.keys.length||!n.initial||n.keys.includes('waurick')&&(!n.initial||n.initial==='m'))continue;
-  const candidates=[...new Set(n.keys.flatMap(k=>map.get(k)||[]))];const same=r=>r.names.some(v=>nameFold(v)===nameFold(n.name))||compatibleGiven(r,n)&&surnameKeys(r.surname).some(k=>surnameKeys(n.surname).includes(k));
-  if(level===2&&candidates.some(r=>r.level===1&&same(r)))continue;
-  let row=candidates.find(r=>r.level===level&&same(r));
+ for(const [names,level,source,zb] of inputs)for(const value of names||[]){const n=nameParts(personName(value));if(!n.keys.length||(!n.initial&&!zb)||n.keys.includes('waurick')&&(!n.initial||n.initial==='m'))continue;
+  const candidates=[...new Set(n.keys.flatMap(k=>map.get(k)||[]))];const same=r=>zb&&r.zb?zb.code===r.zb.code:r.names.some(v=>nameFold(v)===nameFold(n.name))||compatibleGiven(r,n)&&surnameKeys(r.surname).some(k=>surnameKeys(n.surname).includes(k));
+  if(level===2&&!zb&&candidates.some(r=>r.level===1&&same(r)))continue;
+  let row=(zb&&byCode.get(zb.code))||candidates.find(r=>r.level===level&&same(r));
   if(!row){row={...n,level,names:[],sources:[],variants:[]};groups[level-1].push(row)}
+  if(zb){row.zb=zb;byCode.set(zb.code,row)}
   if(!row.names.includes(n.name))row.names.push(n.name);if(row.sources.length<8&&!row.sources.includes(source))row.sources.push(source);if(n.given.length>row.given.length){row.name=n.name;row.given=n.given;row.surname=n.surname;row.initials=n.initials}
   row.keys=[...new Set([...row.keys,...n.keys])];for(const k of row.keys){if(!map.has(k))map.set(k,[]);if(!map.get(k).includes(row))map.get(k).push(row)}
  }
- for(const g of groups){for(const r of g){r.variants=[...new Set(r.names.flatMap(derivedNameVariants))].filter(n=>!r.names.includes(n));r.possibleVariants=nameFold(r.surname)==='arora'&&r.initial==='s'?['S. Ahora']:nameFold(r.surname)==='kalauch'&&r.initial==='a'?['A. Kaulauch','Anke Kaulauch']:[];}g.sort((a,b)=>a.surname.localeCompare(b.surname,'de')||a.name.localeCompare(b.name,'de'))}return networkMemo={deps,map,groups,issues};
+ for(const g of groups){for(const r of g){Object.defineProperty(r,'variants',{configurable:true,get(){const value=[...new Set(r.names.flatMap(derivedNameVariants))].filter(n=>!r.names.includes(n));Object.defineProperty(r,'variants',{value});return value}});r.possibleVariants=nameFold(r.surname)==='arora'&&r.initial==='s'?['S. Ahora']:nameFold(r.surname)==='kalauch'&&r.initial==='a'?['A. Kaulauch','Anke Kaulauch']:[];}g.sort((a,b)=>a.surname.localeCompare(b.surname,'de')||a.name.localeCompare(b.name,'de'))}return networkMemo={deps,map,groups,issues};
 }
-function authorMatch(value,index=coauthorIndex()){const n=nameParts(personName(value));if(!n.keys.length||n.keys.includes('waurick')&&(!n.initial||n.initial==='m'))return null;const rows=[...new Set(n.keys.flatMap(k=>index.map.get(k)||[]))];let best=null;for(const r of rows){const exact=r.names.some(v=>nameFold(v)===nameFold(n.name));const initial=!!n.initial&&n.initial===r.initial;if(r.level===2&&!exact&&!compatibleGiven(r,n))continue;const conflict=!!n.initial&&!!r.initial&&!initial;const typo=['arora','ahora','kalauch','kaulauch'].includes(nameFold(n.surname))&&nameFold(n.surname)!==nameFold(r.surname);const strength=exact?3:initial&&!typo&&compatibleGiven(r,n)?2:1;const score=strength*10+(r.level===1?1:0);if(!best||score>best.score)best={row:r,level:r.level,strength,conflict,typo,score}}return best}
+function authorMatch(value,index=coauthorIndex()){const n=nameParts(personName(value));if(!n.keys.length||n.keys.includes('waurick')&&(!n.initial||n.initial==='m'))return null;const rows=[...new Set(n.keys.flatMap(k=>index.map.get(k)||[]))];let best=null;for(const r of rows){const exact=r.names.some(v=>nameFold(v)===nameFold(n.name));const initial=!!n.initial&&n.initial===r.initial;if(r.level===2&&!exact&&!compatibleGiven(r,n)&&!r.names.some(x=>compatibleGiven(nameParts(x),n)))continue;const conflict=!!n.initial&&!!r.initial&&!initial;const typo=['arora','ahora','kalauch','kaulauch'].includes(nameFold(n.surname))&&nameFold(n.surname)!==nameFold(r.surname);const strength=exact?3:initial&&!typo&&compatibleGiven(r,n)?2:1;const score=strength*10+(r.level===1?1:0);if(!best||score>best.score)best={row:r,level:r.level,strength,conflict,typo,score}}return best}
 function authorLevel(n){return authorMatch(n)?.level||0}
 function authors(p){const index=coauthorIndex();return (p.authors||[]).map(n=>{const hit=authorMatch(n,index);if(!hit)return escName(n);const label=(hit.level===1?'Koautor':'Ko-Koautor')+(hit.strength===1?(hit.typo?'? · Mögliche abweichende Schreibweise':hit.conflict?'? · Nachname, abweichende Initiale':'? · Nachname, Vorname nicht eindeutig'):' · Name/Initiale')+' — '+hit.row.name;return `<strong class="${hit.level===2?'second ':''}${hit.strength===1?'possible-author':''}" title="${esc(label)}">${escName(n)}${hit.strength===1?'<sup>?</sup>':''}</strong>`}).join(', ')}
-function coauthorView(){const idx=coauthorIndex();show(`<h2>Koautorennetzwerk</h2><p class="tiny muted">Publikationsliste, Netzwerkdatei und manuelle Ergänzungen. Namensbasierte Kandidaten, keine sichere Personenidentifikation. ? = nur Nachname (ggf. abweichende Initiale). Geladene Artikel ergänzen das Netzwerk. Für indirekte Verbindungen im Archiv muss der vollständige Name des direkten Koautors übereinstimmen. Namensähnlichkeit ist kein Identitätsnachweis.</p><label>Suche nach Name, Verbindung oder arXiv-ID</label><input id="networkSearch" placeholder="z. B. Kalauch"><label>Liste</label><select id="networkFilter"><option value="1">Koautoren (${idx.groups[0].length})</option><option value="2">Ko-Koautoren (${idx.groups[1].length})</option></select><p class="tiny muted">${idx.groups[1].length?'Indirekte Treffer aus gemeinsamen Artikeln zeigen den vermittelnden Namen und die arXiv-ID. Eigene Ergänzungen und Netzwerkdatei sind separat gekennzeichnet.':'Keine indirekten Namen verfügbar. Optionalen OpenAlex-Workflow konfigurieren oder Namen manuell ergänzen.'}</p><p id="networkCount" class="tiny muted"></p><div id="networkList"></div><button id="networkMore" class="secondary full">Weitere anzeigen</button><button id="networkCopy" class="secondary full">Liste als TXT exportieren</button>`);let limit=100;const selected=()=>{const q=$('#networkSearch').value;return idx.groups[Number($('#networkFilter').value)-1].filter(r=>networkSearchMatch(r,q))};const update=()=>{const rows=selected();$('#networkCount').textContent=`${Math.min(limit,rows.length)} von ${rows.length} Namenseinträgen`;$('#networkList').innerHTML=rows.slice(0,limit).map(r=>`<div class="panel network-entry"><strong>${escName(r.name)}</strong><p class="tiny muted">${esc(r.sources.join(' · '))}</p><details><summary>Schreibweisen</summary><p class="tiny">Erfasst: ${esc(r.names.join(' / '))}</p><p class="tiny muted">Initialenvarianten: ${esc(r.variants.join(' / ')||'—')}</p>${r.possibleVariants.length?'<p class="tiny muted">Mögliche Tippfehler (?): '+esc(r.possibleVariants.join(' / '))+'</p>':''}</details></div>`).join('')||'<p class="muted">Keine Namen gefunden.</p>';$('#networkMore').hidden=rows.length<=limit};$('#networkSearch').oninput=$('#networkFilter').onchange=()=>{limit=100;update()};$('#networkMore').onclick=()=>{limit+=100;update()};$('#networkCopy').onclick=()=>download('arxiv-koautorennetzwerk.txt',idx.groups.map((g,i)=>(i?'Ko-Koautoren':'Koautoren')+'\n'+g.map(r=>r.name+' — '+r.sources.join(', ')+' — Erfasst: '+r.names.join(' / ')+' — Initialenvarianten: '+r.variants.join(' / ')+(r.possibleVariants.length?' — Mögliche Tippfehler (?): '+r.possibleVariants.join(' / '):'')).join('\n')).join('\n\n'));update()}
+function coauthorView(){const idx=coauthorIndex();show(`<h2>Koautorennetzwerk</h2>${zbInfo()}<p class="tiny muted">Publikationsliste, Netzwerkdatei und manuelle Ergänzungen. Namensbasierte Kandidaten, keine sichere Personenidentifikation. ? = nur Nachname (ggf. abweichende Initiale). Geladene Artikel ergänzen das Netzwerk. Für indirekte Verbindungen im Archiv muss der vollständige Name des direkten Koautors übereinstimmen. Namensähnlichkeit ist kein Identitätsnachweis.</p><label>Suche nach Name, Verbindung oder arXiv-ID</label><input id="networkSearch" placeholder="z. B. Kalauch"><label>Liste</label><select id="networkFilter"><option value="1">Koautoren (${idx.groups[0].length})</option><option value="2">Ko-Koautoren (${idx.groups[1].length})</option></select><p class="tiny muted">${idx.groups[1].length?'Indirekte Treffer aus gemeinsamen Artikeln zeigen den vermittelnden Namen und die arXiv-ID. Eigene Ergänzungen und Netzwerkdatei sind separat gekennzeichnet.':'Keine indirekten Namen verfügbar. Optionalen OpenAlex-Workflow konfigurieren oder Namen manuell ergänzen.'}</p><p id="networkCount" class="tiny muted"></p><div id="networkList"></div><button id="networkMore" class="secondary full">Weitere anzeigen</button><button id="networkCopy" class="secondary full">Liste als TXT exportieren</button>`);let limit=60;const selected=()=>{const q=$('#networkSearch').value;return idx.groups[Number($('#networkFilter').value)-1].filter(r=>networkSearchMatch(r,q))};const update=()=>{const rows=selected();$('#networkCount').textContent=`${Math.min(limit,rows.length)} von ${rows.length} Namenseinträgen`;$('#networkList').innerHTML=rows.slice(0,limit).map(r=>`<div class="panel network-entry"><strong>${escName(r.name)}</strong><p class="tiny muted">${esc(r.sources.join(' · '))}</p>${zbEvidence(r)}<details><summary>Schreibweisen</summary><p class="tiny">Erfasst: ${esc(r.names.join(' / '))}</p><p class="tiny muted">Initialenvarianten: ${esc(r.variants.join(' / ')||'—')}</p>${r.possibleVariants.length?'<p class="tiny muted">Mögliche Tippfehler (?): '+esc(r.possibleVariants.join(' / '))+'</p>':''}</details></div>`).join('')||'<p class="muted">Keine Namen gefunden.</p>';$('#networkMore').hidden=rows.length<=limit};let searchTimer;$('#networkSearch').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if($('#networkList')&&modal.open){limit=60;update()}},160)};$('#networkFilter').onchange=()=>{limit=60;update()};$('#networkMore').onclick=()=>{limit+=100;update()};$('#networkCopy').onclick=()=>download('arxiv-koautorennetzwerk.txt',(validZb(network.zb)?'Bearbeitung nach zbMATH Open, FIZ Karlsruhe · https://api.zbmath.org/ · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · '+network.zb.date+'\n\n':'')+idx.groups.map((g,i)=>(i?'Ko-Koautoren':'Koautoren')+'\n'+g.map(r=>r.name+' — '+r.sources.join(', ')+' — Erfasst: '+r.names.join(' / ')+' — Initialenvarianten: '+r.variants.join(' / ')+(r.possibleVariants.length?' — Mögliche Tippfehler (?): '+r.possibleVariants.join(' / '):'')).join('\n')).join('\n\n'));update()}
 const allPending=()=>dates().reduce((s,d)=>s+pending(d).length,0);
 function chips(p){let m=match(p),v=paperVersion(p);return `<div class="chips">${m.super?'<span class="chip gold">✦ SUPER MATCH</span>':''}${v>=2?`<span class="chip">v${v}</span>`:''}${(p.categories||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${p.type&&p.type!=='new'?`<span class="chip">${esc(p.type)}</span>`:''}</div>`}
 function setTab(t){tab=t;render();const area=$('#appScroll');if(area)area.scrollTop=0}
@@ -515,7 +549,12 @@ async function runArchiveSync(fresh){
  // Optional resources are fetched alongside the index, rather than delaying the first card.
  const health=refreshSyncHealth().catch(()=>{});
  const pub=json('data/publications.json',fresh).catch(()=>null);
- const net=json('data/network.json',fresh).catch(()=>null);
+ const net=Promise.all([json('data/network.json',fresh).catch(()=>null),json('data/zbnetwork.json',fresh).catch(()=>null)]).then(([n,z])=>{
+   const base=Array.isArray(n?.direct)&&Array.isArray(n?.second)?n:network;
+   if(typeof validZb!=='function')return n;
+   const zb=validZb(z)&&(!validZb(network.zb)||z.date>=network.zb.date)?z:network.zb;
+   return base===network&&zb===network.zb?null:{...base,zb}
+ });
  try{
   const idx=await json('data/index.json',fresh);
   if(!Array.isArray(idx.days))throw Error('Ungültiger Archivindex');
