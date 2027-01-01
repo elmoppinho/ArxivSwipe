@@ -1,0 +1,30 @@
+name: Refresh zbMATH coauthors
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 2 * *'
+permissions:
+  contents: write
+concurrency:
+  group: zbmath-coauthors
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/zbnetwork.py
+      - name: Save graph for next digest deployment
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/zbnetwork.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update zbMATH coauthorship graph'
+            git pull --rebase
+            git push
+          fi
